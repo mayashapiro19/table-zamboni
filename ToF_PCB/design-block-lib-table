@@ -1,4 +1,0 @@
-(design_block_lib_table
-  (version 7)
-  (lib (name "vl53l4cd")(type "KiCad")(uri "${KIPRJMOD}/libraries/models_3d")(options "")(descr ""))
-)

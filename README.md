@@ -11,5 +11,5 @@ The main PCB uses an ESP32-S3-WROOM-1-N8 module and includes power management ci
 
 
 ### Peripherals Breakout Board
-The peripherals breakout board includes a push button and a WS2812B LED. The LED will be used at specific points to communicate things to the user. Because it will only be used for short periods of time, to save power, a load switch is used. The block diagram below illustrates the hardware architecture of the peripherals breakout board.<br>
+The peripherals breakout board includes a push button and a RGB LED. The LED will be used at specific points to communicate things to the user. Because it will only be used for short periods of time, to save power, a load switch is used. The block diagram below illustrates the hardware architecture of the peripherals breakout board.<br>
 <img src="assets/peripherals_block_diagram.jpg" alt="Peripherals Breakout Board Block Diagram" width="600">

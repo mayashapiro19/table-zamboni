@@ -5,6 +5,7 @@
 	(uuid "c5b55401-e852-4daf-aa76-7b4ba657ce35")
 	(paper "A4")
 	(title_block
+		(title "Motor Driver & Motor + Encoder Connection")
 		(rev "DRAFT")
 	)
 	(lib_symbols

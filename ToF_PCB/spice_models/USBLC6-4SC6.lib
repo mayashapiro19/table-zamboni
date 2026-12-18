@@ -1,0 +1,78 @@
+* model USBLC6-4SC6
+*$
+*model USBLC6-4SC6
+
+
+.subckt USBLC6-4SC6 1 2 3 4 5 6
+
+D_D2 node1 node2 D2
+D_D4 node3 node2 D2
+D_D5 node4 node3 D1
+L_L36 3 node5 710p
+R_R158 node5 node3 100m
+R_R4 node4 node6 50m
+L_L3 node6 2 430p
+L_L35 5 node7 710p
+R_R157 node7 node2 100m
+D_D1 node4 node1 D1
+D_D6 node8 node2 D2
+L_L34 1 node9 710p
+D_D7 node4 node8 D1
+R_R156 node9 node1 100m
+D_D3 node4 node2 D3
+L_L37 4 node10 710p
+R_R159 node10 node8 100m
+D_D8 node11 node2 D2
+D_D9 node4 node11 D1
+L_L38 6 node12 710p
+R_R160 node12 node11 100m
+
+.MODEL D1 D
++ BV=50
++ IBV=1m
++ CJO=2.4p
++ M=0.3333
++ RS=0.38
++ VJ=0.6
++ TT=100n
++ IKF=0.038
++ IS=55.2p
++ ISR=100p
++ N=1.62
+
+
+.MODEL D2 D
++ BV=50
++ IBV=1m
++ CJO=2.4p
++ M=0.3333
++ RS=0.63
++ VJ=0.6
++ TT=100n
++ IKF=0.018
++ IS=2.27f
++ ISR=100p
++ N=1.13
+
+.MODEL D3 D
++ BV=7.3
++ IBV=1m
++ CJO=20p
++ M=0.3333
++ RS=0.42
++ VJ=0.6
++ TT=100n
++ IKF=2.42
++ IS=3.21p
++ ISR=100p
++ N=1.24
+
+*$
+
+.ends
+
+*$
+
+
+
+

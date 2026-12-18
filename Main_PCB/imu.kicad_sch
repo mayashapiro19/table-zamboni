@@ -5,6 +5,7 @@
 	(uuid "64813b77-db2f-4340-b7d8-e30a5c4553f0")
 	(paper "A5")
 	(title_block
+		(title "Inertial Measurement Unit Subsystem")
 		(rev "DRAFT")
 	)
 	(lib_symbols

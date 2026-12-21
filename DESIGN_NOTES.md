@@ -1,19 +1,22 @@
-## PMOS circuits (Reverse-polarity and power-switch MOSFETs: AO4407A)
+## PMOS circuits (Reverse-polarity and power-switch MOSFETs: DMP3004SSS)
+
+Part: 2 x DMP3004SSS (Diodes Inc., SO-8)
+[Link to datasheet](https://www.mouser.com/datasheet/2/115/DMP3004SSS-1387537.pdf)
 
 ### Requirements
 - Full battery: 8.4 V. Empty: 6.6 V
-- Worst-case current: 4.15 A
+- Worst-case current: 5.3 A (Pi at 3 A, both servos stalled, battery empty)
 - Temperature rise: under 30 °C (80 °C chip, 50 °C air)
 
 ### Reverse-polarity protection
 - Drain to BATT_FUSED, source to BATT_PROT
 - Gate to GND through 100k
-- Battery correct: gate is 6.6 to 8.4 V below source, so transistor is on
-- Battery reversed: transistor stays off and its body diode blocks current
+- Battery correct: gate is 6.6 to 8.4 V below source, so Q2 is on
+- Battery reversed: Q2 stays off and its body diode blocks current
 
 ### Power switch
 - Source to BATT_PROT, drain to VBAT
-- 100k gate to source: keeps transistor off when the switch is open or unplugged
+- 100k gate to source: keeps Q3 off when the switch is open or unplugged
 - 10k gate to PWR_SW: lets the panel switch pull the gate low
 - 100 nF gate to source: slows turn-on to limit the current surge
 - Time constant: (100k || 10k) x 100 nF = 0.9 ms
@@ -26,26 +29,91 @@
 
 ### Checks (each MOSFET)
 - VDS: 8.4 V, rated 30 V. Pass
-- VGS: 8.4 V worst case, rated ±25 V. Pass
-- Heat: 4.15² x 0.017 ohm = 0.29 W
-- Temperature rise: 0.29 W x 60 °C/W = 18 °C. Pass
+- VGS: 8.4 V worst case, rated ±20 V. Pass
+- RDS(on): 6.5 mohm max at VGS = -4.5 V (conservative: gate gets at least -6 V)
+- Temperature rise: 0.18 W x 78 °C/W = 18.7 °C. 
 
 ### Why they face opposite ways
 Each MOSFET has a body diode that conducts even when it is off.
-Q8 blocks a reversed battery. Q9 blocks power when switched off.
+First one blocks a reversed battery. Second one blocks power when switched off.
 
 ### Rejected
-- DMG3415U: gate limit is ±8 V, and it would run about 102 °C hotter than the air
+- DMG3415U: gate limit is ±8 V, below the 8.4 V battery
+- AO4407A: 0.48 W at 5.3 A, about 29 °C rise, too close to the 30 °C limit
 
-### To confirm
-- [ ] Symbol pins match SO-8: 1-3 source, 4 gate, 5-8 drain
+## Battery: 2 x Fenix batteries in series
+- 2S Li-ion: 8.4 V full, 7.4 V typical, 6.6 V cutoff
+- Peak need is 5.3 A
+- Holder: 2-cell series, rated 10 A or more, fits protected cells
+- Cell protection does not replace the fuse, transistor or the 6.6 V cutoff
+[Link to website](https://www.canadianoutdoorequipment.com/fenix-3400-mah-rechargeable-18650-li-ion-battery.html)
 
-[Link to datasheet](https://www.aosmd.com/res/datasheets/AO4407A.pdf)
+
+## Fuse: 7.5 A slow-blow mini blade (replaces 5 A)
+- Worst-case battery current: 5.3 A (Pi at 3 A, both SG90s stalled, battery empty)
+- Rejected 5 A: below the 5.3 A peak
+- Rule: traces must carry at least twice the fuse rating
+- Battery path sized for 15 A: about 7 mm pours on both outer layers, 1 oz, with vias
+- Normal 5.3 A needs only 3.0 mm
+
+## 5 V converters: 2 x TPS56637
+One for the Pi and logic (+5V), one for the servos (+5V_SERVO).
+Separate rails so servo current spikes cannot crash the Pi.
+
+| | Pi (+5V) | Servos (+5V_SERVO) |
+|---|---|---|
+| Output | 5.1 V | 5.0 V |
+| Peak output current | 3.5 A | 1.3 A |
+| Duty cycle needed (6.6 V in) | 81% | 80% |
+| R top / R bottom | 75k / 10k (1%) | 73.2k / 10k (1%) |
+| Estimated temperature rise | 28 °C | 2 °C |
+
+### Requirements
+- Input 6.6 to 8.4 V; output current with 25% margin: 4.36 A (Pi rail)
+- Temperature rise under 30 °C (80 °C chip, 50 °C air)
+
+### Why TPS56637
+- Rated 6 A, 4.5 to 28 V input
+- Maximum duty cycle about 85%: 1 - (300 ns min off-time x 500 kHz)
+
+### Rejected
+- TPS564208: rated 4 A, below the 4.36 A needed
+- TPS565208: maximum duty cycle 80%, below the 81% needed at 6.6 V
+
+### Calculations
+- Duty cycle = Vout / Vin / 0.95
+- Switch heat = I² x [D x 26 mohm + (1 - D) x 12 mohm]
+- Total heat = switch heat x 2 (rough allowance for switching losses and a warm chip)
+- Temperature rise = total heat x 49.1 °C/W
+
+### Known risks
+- Pi converter: 28 °C rise against a 30 °C limit. Estimate is conservative
+  (hottest air, full 3 A, heat doubled), but give the chip large copper
+  areas with many vias, and measure its temperature under full load.
+- Duty cycle: 81% needed against about 85% available. Do not run the
+  battery below 6.6 V.
+
+### Details
+- EN must stay below 5.5 V: never connect it to VBAT
+- Servo converter EN to MOTOR_ENABLE with 100k to GND,
+  so servos are off during boot and when motors are disabled
+
+[Datasheet](https://www.ti.com/lit/ds/symlink/tps56637.pdf)
+
+## Servos: 2 x SG90
+- Signals on GPIO 16 and 17, through a 74AHCT2G125 powered from +5V
+- 470 µF bulk capacitor at the headers
+- Current (estimate): 0.01 A holding, 0.2 A moving, 0.65 A stalled each
+
+## Motors: run from VBAT with PWM
+- Maximum duty = 6 V / measured battery voltage (71% full, 91% empty)
+- Keeps the N20s at their 6 V rating and gives the same top speed at any charge
 
 
-## Fuse
-- Needs: Tolerate current of 4.15 A and blow for current of 8 A
-- Choose: 5 A mini blade fuse with a PCB-mount holder. Voltage rating must be above 8.4 V (these are normally rated at 32 V).
+## Fuse: 7.5 A slow-blow mini blade
+- Worst-case current: 5.3 A (with 2 x SG90 stalled)
+- Battery path sized for 15 A: about 7 mm pours on both outer layers, 1 oz, with vias
+- Rejected: 5 A, because it is below the 5.3 A peak
 
 
 ## Battery sense divider: 100k / 47k, 100 nF

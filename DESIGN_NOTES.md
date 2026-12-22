@@ -41,6 +41,26 @@ First one blocks a reversed battery. Second one blocks power when switched off.
 - DMG3415U: gate limit is ±8 V, below the 8.4 V battery
 - AO4407A: 0.48 W at 5.3 A, about 29 °C rise, too close to the 30 °C limit
 
+## Fuse: 7.5 A slow-blow mini blade
+- Worst-case current: 5.3 A (with 2 x SG90 stalled)
+- Rule: copper must carry at least twice the fuse rating (15 A)
+- Voltage rating above 8.4 V (mini blade fuses are normally rated 32 V)
+
+### Copper sizing (4-layer board, 1 oz copper)
+- Positive path: one 9 mm zone per net on the top layer
+  (BATT_RAW, BATT_FUSED, BATT_PROT, VBAT)
+- Sized for 15 A at 20 °C rise; 15 A only flows during a fault, until the fuse blows
+- Normal 5.3 A needs only 3.0 mm at 10 °C rise
+- Keep XT30, fuse, both MOSFETs and the TVS close together near a board edge
+- Ground return: wide pour at the XT30 negative pin, at least 15 vias (0.3 mm)
+  to the inner ground layer
+
+
+### Other parts in the path
+- XT30 connector: about 15 A continuous
+- Battery holder: rated 10 A or more
+- Cells: must supply at least 5.3 A (check the discharge rating)
+
 ## Battery: 2 x Fenix batteries in series
 - 2S Li-ion: 8.4 V full, 7.4 V typical, 6.6 V cutoff
 - Peak need is 5.3 A
@@ -48,13 +68,6 @@ First one blocks a reversed battery. Second one blocks power when switched off.
 - Cell protection does not replace the fuse, transistor or the 6.6 V cutoff
 [Link to website](https://www.canadianoutdoorequipment.com/fenix-3400-mah-rechargeable-18650-li-ion-battery.html)
 
-
-## Fuse: 7.5 A slow-blow mini blade (replaces 5 A)
-- Worst-case battery current: 5.3 A (Pi at 3 A, both SG90s stalled, battery empty)
-- Rejected 5 A: below the 5.3 A peak
-- Rule: traces must carry at least twice the fuse rating
-- Battery path sized for 15 A: about 7 mm pours on both outer layers, 1 oz, with vias
-- Normal 5.3 A needs only 3.0 mm
 
 ## 5 V converters: 2 x TPS56637
 One for the Pi and logic (+5V), one for the servos (+5V_SERVO).
@@ -108,13 +121,6 @@ Separate rails so servo current spikes cannot crash the Pi.
 ## Motors: run from VBAT with PWM
 - Maximum duty = 6 V / measured battery voltage (71% full, 91% empty)
 - Keeps the N20s at their 6 V rating and gives the same top speed at any charge
-
-
-## Fuse: 7.5 A slow-blow mini blade
-- Worst-case current: 5.3 A (with 2 x SG90 stalled)
-- Battery path sized for 15 A: about 7 mm pours on both outer layers, 1 oz, with vias
-- Rejected: 5 A, because it is below the 5.3 A peak
-
 
 ## Battery sense divider: 100k / 47k, 100 nF
 - Needs: 8.4 V scaled below the 3.1 V ADC limit

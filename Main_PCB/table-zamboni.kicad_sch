@@ -15796,7 +15796,7 @@
 				)
 			)
 		)
-		(property "Value" "AO4407A"
+		(property "Value" "DMP3004SSS"
 			(at 41.91 111.76 90)
 			(effects
 				(font
@@ -21603,7 +21603,7 @@
 				)
 			)
 		)
-		(property "Value" "AO4407A"
+		(property "Value" "DMP3004SSS"
 			(at 92.71 111.76 90)
 			(effects
 				(font
@@ -21925,7 +21925,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "5A Fuse"
+		(property "Value" "7.5A Fuse"
 			(at 66.04 92.71 90)
 			(effects
 				(font

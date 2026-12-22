@@ -8,10 +8,10 @@ Custom electronics for a small tabletop robot. An ESP32-S3 handles the motors, s
 
 | Board | Folder | Purpose |
 |---|---|---|
-| Main | `Main_PCB/` | Microcontroller, motor driver, IMU, USB and power |
-| Panel | `Peripherals_PCB/` | Start button, power switch, status LED and battery LEDs |
+| Main | `Main_PCB/` | Microcontroller, motor driver, IMU, servos, USB and power (4 layers) |
+| Panel | `Peripherals_PCB/` | Start button, power switch, status LED and battery LEDs (2 layers) |
 
-Both boards are designed in KiCad 9.
+Both boards are designed in KiCad 9. The reasons behind each part choice, with calculations, are in [`DESIGN_NOTES.md`](DESIGN_NOTES.md). Current and power estimates are in `PowerBudgetting.xlsx`.
 
 ## System diagram
 
@@ -25,26 +25,39 @@ flowchart LR
     MOT -->|Encoders| MCU
     IMU[LSM6DSO32X IMU] <-->|SPI| MCU
     SONAR[2x MaxSonar, facing down] <--> MCU
+    MCU --> SERVO[2x SG90 servos]
     PANEL[Panel board] <--> MCU
 ```
 
-## Power (planned)
+## Power
 
-The power section is still being designed. This is the intended layout.
+Runs from two protected 18650 Li-ion cells in series (2S): 8.4 V full, 7.4 V typical, 6.6 V cutoff. The cells are removed for charging.
 
 ```mermaid
 flowchart LR
-    BAT[2S battery] --> PROT[Fuse and reverse-polarity protection]
-    PROT --> SW[MOSFET power switch]
+    BAT[2S Li-ion battery] --> FUSE[7.5 A fuse]
+    FUSE --> RP[Reverse-polarity MOSFET]
+    RP --> SW[MOSFET power switch]
     SW --> DRV[DRV8833 and motors]
-    SW --> BUCK[5 V buck converter]
-    BUCK --> PI[Raspberry Pi 4B]
-    BUCK --> PANEL[Panel status LED]
-    BUCK --> REG[3.3 V regulator]
+    SW --> BUCK1[5.1 V converter]
+    SW --> BUCK2[5.0 V converter]
+    BUCK1 --> PI[Raspberry Pi 4B]
+    BUCK1 --> REG[3.3 V regulator]
     REG --> LOGIC[ESP32-S3 and sensors]
+    BUCK2 --> SERVO[2x SG90 servos]
 ```
 
-The panel switch only controls the MOSFET. Battery current does not flow through the panel cable.
+| Block | Part | Notes |
+|---|---|---|
+| Fuse | 7.5 A slow-blow mini blade | Worst-case current is 5.3 A |
+| Reverse-polarity protection | DMP3004SSS | P-channel MOSFET |
+| Power switch | DMP3004SSS | Controlled by the switch on the panel board |
+| Pi and logic supply (+5V) | TPS56637 | 5.1 V, 3.5 A peak |
+| Servo supply (+5V_SERVO) | TPS56637 | 5.0 V, 1.3 A peak. Switched off with the motors |
+| Logic supply (+3.3V) | TLV62569 | Runs from +5V |
+| Motors | DRV8833 | Run from the battery; PWM limits them to their 6 V rating |
+
+The servos have their own converter so that their current spikes cannot crash the Pi. The panel switch only controls the MOSFET: battery current does not flow through the panel cable.
 
 ## Main board
 
@@ -52,6 +65,7 @@ The panel switch only controls the MOSFET. Battery current does not flow through
 - **Motor driver:** DRV8833, driving two N20 motors with encoders
 - **IMU:** LSM6DSO32X over SPI
 - **Table-edge detection:** two MaxBotix MaxSonar-EZ sensors facing down, powered from 3.3 V
+- **Servos:** two SG90s on their own 5 V supply, with signals buffered to 5 V
 - **Raspberry Pi link:** USB-C through a CP2102N USB-to-UART bridge
 
 ### ESP32-S3 pin map
@@ -71,10 +85,11 @@ The panel switch only controls the MOSFET. Battery current does not flow through
 | Start button | `BUTTON_DATA` | 39 |
 | Status LED | `STATUS_DATA` | 40 |
 | Battery LEDs | `BATT_DATA`, `BATT_CLK` | 41, 42 |
+| Servos | `SERVO1_PWM`, `SERVO2_PWM` | 16, 17 |
 | Debug USB | D-, D+ | 19, 20 |
 | USB to UART | TX, RX | 43, 44 |
 | Boot button | `ESP_IO0` | 0 |
-| Unused | | 9, 15, 16, 17 |
+| Spare (planned backup IR edge sensors) | | 9, 15 |
 
 ## Panel board
 
@@ -105,7 +120,10 @@ Both boards use the same 9-pin order.
 
 - [x] Main board: microcontroller, motor, IMU, sonar and USB schematics drafted
 - [x] Panel board: schematic drafted
-- [ ] Main board: power section
+- [x] Power budget and part selection
+- [x] Main board: battery input, fuse and power switch
+- [ ] Main board: 5 V converters (Pi and servos)
+- [ ] Main board: servo headers
 - [ ] Main board: debug USB port
 - [ ] MaxSonar table-edge test
 - [ ] Footprints assigned

@@ -99,6 +99,50 @@ Separate rails so servo current spikes cannot crash the Pi.
 - Total heat = switch heat x 2 (rough allowance for switching losses and a warm chip)
 - Temperature rise = total heat x 49.1 °C/W
 
+### Inductor: Codaca CSBA0650-3R3M (both converters)
+- 3.3 µH, Isat 10.7 A, rated 9 A, DCR 9.8 mohm max, 7.0 x 6.9 x 4.7 mm
+- Ripple at 8.4 V in: 1.21 A (35% on the Pi rail); normal peak 4.07 A
+- Peak at current limit: 8.6 A valley + 1.21 A ripple = 9.8 A, below 10.7 A
+- Heat: about 0.12 W
+- Backup: CSBX0650-3R3M (Isat 15.3 A, same size)
+
+[Link to datasheet](https://www.codaca.com/Private/Pdf/CSBA0650.pdf)
+
+### Capacitors (each converter)
+- Output: 3 x Murata GRM31CZ71C226M (22 µF, 16 V, X7R, 1206)
+  - 15.4 µF each at 5.1 V; with temperature (x0.85) and tolerance (x0.8): 10.5 µF
+  - Total 31.4 µF effective, 55 µF highest; datasheet range 20-100 µF
+  - Output ripple: about 10 mV
+- Input: 3 x Murata GRM31CR71E106KA (10 µF, 25 V, X7R, 1206), plus 0.1 µF beside VIN
+  - 5.6 µF each at 8.4 V; with temperature (x0.85) and tolerance (x0.9): 4.3 µF
+  - Total 12.9 µF effective; datasheet minimum 10 µF
+  - Input ripple: 134 mV (Pi), 50 mV (servo); RMS current 1.73 A (Pi), shared by 3
+- Boot: 0.1 µF, X7R, 10 V or more, BOOT to SW
+- Feedback: 75k (Pi) or 73.2k (servo) over 10k, 1%
+
+### Pin choices
+| Pin | Pi converter | Servo converter |
+|---|---|---|
+| EN | 39k from VBAT / 8.2k to GND (UVLO) | ACTUATOR_ENABLE (GPIO 1), 100k to GND |
+| MODE | 0 ohm to GND (Eco-mode) | 0 ohm to GND (Eco-mode) |
+
+- Eco-mode: better efficiency at light load. The Pi is off most of the run,
+  and the servos are mostly idle. Remove the 0 ohm for FCCM if needed.
+
+### Pi converter UVLO (EN divider)
+- 39k (VBAT to EN) / 8.2k (EN to GND), 1%
+- Starts at 6.75 V, stops at 6.25 V (typical); 5.8-7.2 V across chip tolerance
+- EN at 8.4 V: 1.49 V, below the 5.5 V limit
+- Backup only: the firmware cutoff at 6.6 V is the main protection
+
+## ACTUATOR_ENABLE (GPIO 1)
+- Renamed from MOTOR_ENABLE
+- Wakes the DRV8833 and turns on the servo converter together
+- One pin turns off everything that moves: countdown, faults, edge detected, low battery
+- 100k pull-downs keep both off while the ESP32 boots
+- Enabling does not move anything: motors need PWM, servos need a signal
+- Works the same with no servos plugged in
+
 ### Known risks
 - Pi converter: 28 °C rise against a 30 °C limit. Estimate is conservative
   (hottest air, full 3 A, heat doubled), but give the chip large copper
@@ -127,3 +171,11 @@ Separate rails so servo current spikes cannot crash the Pi.
 - Result: 2.69 V at full battery, reads up to 9.7 V
 - Filter: 32k x 100 nF = 3.2 ms, blocks motor noise
 - Rejected: 100k / 56k, because it leaves only 3% headroom
+
+## Pi power switch: DMP3004SSS + 2N7002
+- Turns the Pi off after mapping; ESP32 and sensors stay on +5V
+- Source +5V, drain +5V_PI; 100k gate to source keeps the Pi off by default
+- 2N7002 pulls the gate low through 1k; driven by PI_EN (GPIO 15), 100k to GND
+- PI_HALTED (GPIO 9) from a Pi GPIO through 1k, using the Pi's gpio-poweroff setting
+- Heat at 3 A: 0.06 W, about 5 °C rise
+- Shutdown: ESP32 asks over UART, waits for PI_HALTED, then turns off PI_EN

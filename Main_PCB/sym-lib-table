@@ -6,4 +6,5 @@
   (lib (name "smbj9.0ca")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/smbj9.0ca.kicad_sym")(options "")(descr ""))
   (lib (name "unidirectional_tvs")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/unidirectional_tvs.kicad_sym")(options "")(descr ""))
   (lib (name "ao4407a")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/AO4407A.kicad_sym")(options "")(descr ""))
+  (lib (name "TPS56637")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/TPS56637.kicad_sym")(options "")(descr ""))
 )

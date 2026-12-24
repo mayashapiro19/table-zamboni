@@ -2,6 +2,12 @@
 
 Custom electronics for a small tabletop robot. An ESP32-S3 handles the motors, sensors and user panel. A Raspberry Pi 4B with a camera handles vision.
 
+## How it runs
+
+1. **Mapping:** the Pi uses the camera to find the edges of the table and sends the boundary to the ESP32.
+2. **Pi shutdown:** the ESP32 asks the Pi to shut down, waits for its halted signal, then switches off the Pi's power to save battery.
+3. **Cleaning:** the ESP32 drives back-and-forth lanes inside the boundary, like a zamboni, using the wheel encoders and IMU. The downward MaxSonars detect the real table edge at the end of each lane, which stops the robot safely and corrects position drift.
+
 > **Status:** work in progress. The schematics are being redesigned on the `redesign` branch. Neither board has been laid out or manufactured yet.
 
 ## Boards
@@ -41,7 +47,8 @@ flowchart LR
     SW --> DRV[DRV8833 and motors]
     SW --> BUCK1[5.1 V converter]
     SW --> BUCK2[5.0 V converter]
-    BUCK1 --> PI[Raspberry Pi 4B]
+    BUCK1 --> PISW[Pi power switch]
+    PISW --> PI[Raspberry Pi 4B]
     BUCK1 --> REG[3.3 V regulator]
     REG --> LOGIC[ESP32-S3 and sensors]
     BUCK2 --> SERVO[2x SG90 servos]
@@ -54,6 +61,7 @@ flowchart LR
 | Power switch | DMP3004SSS | Controlled by the switch on the panel board |
 | Pi and logic supply (+5V) | TPS56637 | 5.1 V, 3.5 A peak |
 | Servo supply (+5V_SERVO) | TPS56637 | 5.0 V, 1.3 A peak. Switched off with the motors |
+| Pi power switch | DMP3004SSS | ESP32 turns the Pi off after mapping. The ESP32 and sensors stay powered |
 | Logic supply (+3.3V) | TLV62569 | Runs from +5V |
 | Motors | DRV8833 | Run from the battery; PWM limits them to their 6 V rating |
 
@@ -89,7 +97,7 @@ The servos have their own converter so that their current spikes cannot crash th
 | Debug USB | D-, D+ | 19, 20 |
 | USB to UART | TX, RX | 43, 44 |
 | Boot button | `ESP_IO0` | 0 |
-| Spare (planned backup IR edge sensors) | | 9, 15 |
+| Pi power | `PI_HALTED` (input), `PI_EN` (output) | 9, 15 |
 
 ## Panel board
 
@@ -123,9 +131,11 @@ Both boards use the same 9-pin order.
 - [x] Power budget and part selection
 - [x] Main board: battery input, fuse and power switch
 - [ ] Main board: 5 V converters (Pi and servos)
+- [ ] Main board: Pi power switch
 - [ ] Main board: servo headers
 - [ ] Main board: debug USB port
 - [ ] MaxSonar table-edge test
+- [ ] Navigation drift test with encoders and IMU only
 - [ ] Footprints assigned
 - [ ] Panel board layout
 - [ ] Main board layout

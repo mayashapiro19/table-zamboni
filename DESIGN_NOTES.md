@@ -1,7 +1,11 @@
-## PMOS circuits (Reverse-polarity and power-switch MOSFETs: DMP3004SSS)
+# Design notes and calculations
 
-Part: 2 x DMP3004SSS (Diodes Inc., SO-8)
-[Link to datasheet](https://www.mouser.com/datasheet/2/115/DMP3004SSS-1387537.pdf)
+## PMOS circuits (Reverse-polarity and power-switch MOSFETs: FDS6681Z)
+
+Part: 2 x FDS6681Z (UMW, SO-8; pins 1-3 S, 4 G, 5-8 D)
+
+
+[Link to datasheet](https://www.umw-ic.com/static/pdf/c9de4d8319fac7d64d48855b40b11e83.pdf)
 
 ### Requirements
 - Full battery: 8.4 V. Empty: 6.6 V
@@ -21,6 +25,8 @@ Part: 2 x DMP3004SSS (Diodes Inc., SO-8)
 - 100 nF gate to source: slows turn-on to limit the current surge
 - Time constant: (100k || 10k) x 100 nF = 0.9 ms
 - Panel switch current: 8.4 V / 110k = 0.08 mA
+- 10k is fine here (the Pi switch needed 2.2k): the battery rail is higher,
+  so VGS is still -6.0 V at an empty battery
 
 | Battery | Gate voltage when on | VGS |
 |---|---|---|
@@ -30,16 +36,28 @@ Part: 2 x DMP3004SSS (Diodes Inc., SO-8)
 ### Checks (each MOSFET)
 - VDS: 8.4 V, rated 30 V. Pass
 - VGS: 8.4 V worst case, rated ±20 V. Pass
-- RDS(on): 6.5 mohm max at VGS = -4.5 V (conservative: gate gets at least -6 V)
-- Temperature rise: 0.18 W x 78 °C/W = 18.7 °C. 
+- RDS(on): 8 mohm max at VGS = -4.5 V (conservative: gate gets at least -6 V)
+- Heat: 5.3² x 0.008 = 0.22 W
+- Temperature rise: 0.22 W x 85 °C/W (steady-state max) = 19 °C. Pass
 
 ### Why they face opposite ways
 Each MOSFET has a body diode that conducts even when it is off.
 First one blocks a reversed battery. Second one blocks power when switched off.
 
+### Backup
+- onsemi FDS6681Z: 6.5 mohm at -4.5 V, ±25 V, same footprint.
+  UMW's version is a second source with slightly different specs: use the UMW datasheet.
+
 ### Rejected
+- DMP3004SSS: unavailable
+- DMP3007LSS: not in stock
 - DMG3415U: gate limit is ±8 V, below the 8.4 V battery
 - AO4407A: 0.48 W at 5.3 A, about 29 °C rise, too close to the 30 °C limit
+- CPH6350: 82 mohm at -4.5 V, different package
+- SI4485DY: 72 mohm at -4.5 V
+- SI7619DN: 34 mohm at -4.5 V, leadless PowerPAK package
+- Rule used: RDS(on) at -4.5 V of 10 mohm or less (battery path), 15 mohm or less (Pi switch).
+  Always read RDS(on) at the gate voltage the circuit actually gives.
 
 ## Fuse: 7.5 A slow-blow mini blade
 - Worst-case current: 5.3 A (with 2 x SG90 stalled)
@@ -135,13 +153,10 @@ Separate rails so servo current spikes cannot crash the Pi.
 - EN at 8.4 V: 1.49 V, below the 5.5 V limit
 - Backup only: the firmware cutoff at 6.6 V is the main protection
 
-## ACTUATOR_ENABLE (GPIO 1)
-- Renamed from MOTOR_ENABLE
-- Wakes the DRV8833 and turns on the servo converter together
-- One pin turns off everything that moves: countdown, faults, edge detected, low battery
-- 100k pull-downs keep both off while the ESP32 boots
-- Enabling does not move anything: motors need PWM, servos need a signal
-- Works the same with no servos plugged in
+### Details
+- EN must stay below 5.5 V: never connect it to VBAT
+- Servo converter EN to ACTUATOR_ENABLE with 100k to GND,
+  so servos are off during boot and when motors are disabled
 
 ### Known risks
 - Pi converter: 28 °C rise against a 30 °C limit. Estimate is conservative
@@ -150,17 +165,22 @@ Separate rails so servo current spikes cannot crash the Pi.
 - Duty cycle: 81% needed against about 85% available. Do not run the
   battery below 6.6 V.
 
-### Details
-- EN must stay below 5.5 V: never connect it to VBAT
-- Servo converter EN to MOTOR_ENABLE with 100k to GND,
-  so servos are off during boot and when motors are disabled
-
 [Datasheet](https://www.ti.com/lit/ds/symlink/tps56637.pdf)
 
-## Servos: 2 x SG90
+## ACTUATOR_ENABLE (GPIO 1)
+- Renamed from MOTOR_ENABLE
+- Wakes the DRV8833 and turns on the servo converter together
+- One pin turns off everything that moves: countdown, faults, edge detected, low battery
+- 100k pull-downs keep both off while the ESP32 boots
+- Enabling does not move anything: motors need PWM, servos need a signal
+- Works the same with no servos plugged in
+
+## Servos: 2 x SG90 (optional, fitted later)
+- Marked DNP (do not place) on the first build; the board works without them
 - Signals on GPIO 16 and 17, through a 74AHCT2G125 powered from +5V
 - 470 µF bulk capacitor at the headers
 - Current (estimate): 0.01 A holding, 0.2 A moving, 0.65 A stalled each
+- Plug servos in only with the robot switched off
 
 ## Motors: run from VBAT with PWM
 - Maximum duty = 6 V / measured battery voltage (71% full, 91% empty)
@@ -172,10 +192,87 @@ Separate rails so servo current spikes cannot crash the Pi.
 - Filter: 32k x 100 nF = 3.2 ms, blocks motor noise
 - Rejected: 100k / 56k, because it leaves only 3% headroom
 
-## Pi power switch: DMP3004SSS + 2N7002
+## Pi power switch: FDS6681Z + BSS138
 - Turns the Pi off after mapping; ESP32 and sensors stay on +5V
-- Source +5V, drain +5V_PI; 100k gate to source keeps the Pi off by default
-- 2N7002 pulls the gate low through 1k; driven by PI_EN (GPIO 15), 100k to GND
-- PI_HALTED (GPIO 9) from a Pi GPIO through 1k, using the Pi's gpio-poweroff setting
-- Heat at 3 A: 0.06 W, about 5 °C rise
-- Shutdown: ESP32 asks over UART, waits for PI_HALTED, then turns off PI_EN
+- FDS6681Z (same part as the battery MOSFETs): source +5V, drain +5V_PI
+- Gate: 100k gate to source (keeps the Pi off by default),
+  470 nF gate to source (soft start), 2.2k gate to BSS138 drain
+- BSS138: source GND, gate PI_EN (GPIO 15) with 100k to GND
+- Shutdown: ESP32 asks over UART, waits for PI_HALTED, sets GPIO 43 to input,
+  then turns off PI_EN
+
+### Checks
+| | Value | Limit | Result |
+|---|---|---|---|
+| VDS | 5.1 V | 30 V (5.9x margin) | Pass |
+| VGS at 5.1 V rail | -4.99 V | ±20 V max | Pass |
+| VGS at 4.75 V rail (worst case) | -4.65 V | 4.5 V for RDS(on) spec | Fully on |
+| Heat at 3 A | 3² x 0.008 = 0.072 W | | |
+| Temperature rise | 0.072 x 85 = 6 °C | 30 °C | Pass |
+| Voltage drop at 3 A | 0.024 V | | Pi gets 5.08 V |
+| Soft start | (100k parallel 2.2k) x 470 nF = 1.0 ms | | |
+| Turn-off | 100k x 470 nF = 47 ms | | Fine: Pi already halted |
+
+### Gate resistor choice
+- Gate voltage is set by the divider: VGS = rail x 100k / (100k + series)
+- 10k series rejected: only 4.32 V at a 4.75 V rail, below the 4.5 V RDS(on) spec
+- 4.7k passes by only 0.04 V; 2.2k chosen for margin (4.65 V)
+- Capacitor raised from 100 nF to 470 nF to keep about 1 ms soft start
+- The datasheet's few-ohm "gate resistance" is inside the MOSFET; ignored here
+
+### Level shifter: BSS138
+- ESP32 output high is only guaranteed to 2.64 V (0.8 x 3.3 V)
+- BSS138 VGS(th) max about 1.5 V: 1.1 V margin. Pass
+- Peak current at turn-on: 5.1 V / 2.2k = 2.3 mA
+- VDS when off: 5.1 V
+- 2N7002 rejected: VGS(th) max 3 V is above the 2.64 V minimum output high
+
+## Pi power output
+- USB-C socket "PI 5V OUT", power only: VBUS = +5V_PI, 56k CC1 and CC2 to VBUS,
+  22 µF VBUS to GND, D+/D- not connected, GND and shield to GND
+- Wide copper on +5V -> switch -> +5V_PI -> VBUS (3 A)
+- 3 A USB-C cable to the Pi's USB-C power port
+- The fan heatsink uses the header 5V and GND, so the Pi is powered through USB-C
+- Always live while the Pi switch is on: label it so a laptop is never plugged in
+
+## Pi data link
+- Moved from USB (CP2102N) to Pi UART5 on header pins 32 (GPIO 12 TX) and 33 (GPIO 13 RX).
+  Pin 8 (GPIO 14, main UART TX) is used by the fan.
+- J5 "Pi Data" (1x4, 2.54 mm, jumper wires to the Pi):
+  1 Pi TX (Pi pin 32) -> R40 10k -> PI_TX -> U0RXD (ESP32 pin 36); R41 100k pull-up PI_TX to +3.3V
+  2 Pi RX (Pi pin 33) <- R42 10k <- PI_RX <- U0TXD (ESP32 pin 37)
+  3 GND (Pi pin 34)
+  4 PI_HALTED_CONN (Pi pin 37, GPIO 26) -> 1k -> PI_HALTED -> IO9; 100k pull-down PI_HALTED to GND
+- Net names are from the Pi's point of view: PI_TX = Pi transmits (to the ESP32 RX)
+- Series resistors sit next to J5 in the layout
+
+### Series resistors: 10k
+- Purpose: limit current into the Pi's internal protection diodes when the Pi is off
+  and the ESP32 is still driving its pin (back-powering)
+- Back-power current = (3.3 - 0.6) / 10k = 0.27 mA (1k would give 2.7 mA)
+- RC = 10k x 10 pF = 100 ns, well under 10% of the 8.7 µs bit time at 115200 baud
+
+### Pull-up on PI_TX (ESP32 RX)
+- External 100k to +3.3V on the ESP32 side of R40, so RX idles high while the Pi is off
+  (a low idle line looks like a serial start bit)
+- Low level when the Pi sends 0: 3.3 x 10k / 110k = 0.3 V (ESP32 reads low below about 0.8 V)
+- Back-power through it: 2.7 V / 110k = 25 µA
+- Internal pull-up not used
+
+### PI_HALTED
+- 1k series + 100k pull-down: reads low while the Pi is off or unplugged
+- No pull-up: it would feed 3.3 V into the unpowered Pi
+- Pi drives GPIO 26 high once shutdown is complete
+- The ESP32 only acts on PI_HALTED after asking the Pi to shut down
+
+### Pi setup
+- /boot/firmware/config.txt: dtoverlay=uart5 and dtoverlay=gpio-poweroff,gpiopin=26
+  (check pins with `dtoverlay -h uart5`)
+- GPIO 43/44 is also the ESP32 boot UART: the Pi will see boot messages on reset and should ignore them
+
+## Programming and debug
+- CP2102N, its USB connector, ESD chip and support parts removed
+- Auto-program transistors removed: the ESP32-S3's built-in USB (GPIO 19/20)
+  handles automatic download mode
+- BOOT (GPIO 0, 10k pull-up) and RESET (EN, 10k + 1 µF) buttons kept for manual recovery
+- USB ports on the board: 2 (Pi 5V out, ESP32 debug)

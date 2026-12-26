@@ -14,7 +14,7 @@ Custom electronics for a small tabletop robot. An ESP32-S3 handles the motors, s
 
 | Board | Folder | Purpose |
 |---|---|---|
-| Main | `Main_PCB/` | Microcontroller, motor driver, IMU, servos, USB and power (4 layers) |
+| Main | `Main_PCB/` | Microcontroller, motor driver, IMU, servos, Pi connections and power (4 layers) |
 | Panel | `Peripherals_PCB/` | Start button, power switch, status LED and battery LEDs (2 layers) |
 
 Both boards are designed in KiCad 9. The reasons behind each part choice, with calculations, are in [`DESIGN_NOTES.md`](DESIGN_NOTES.md). Current and power estimates are in `PowerBudgetting.xlsx`.
@@ -24,16 +24,17 @@ Both boards are designed in KiCad 9. The reasons behind each part choice, with c
 ```mermaid
 flowchart LR
     CAM[Camera] --> PI[Raspberry Pi 4B]
-    PI <-->|USB| UART[CP2102N USB to UART]
-    UART <--> MCU[ESP32-S3]
+    PI <-->|UART and halted signal| MCU[ESP32-S3]
     MCU --> DRV[DRV8833 motor driver]
     DRV --> MOT[2x N20 motors]
     MOT -->|Encoders| MCU
     IMU[LSM6DSO32X IMU] <-->|SPI| MCU
     SONAR[2x MaxSonar, facing down] <--> MCU
-    MCU --> SERVO[2x SG90 servos]
+    MCU -.-> SERVO[2x SG90 servos, optional]
     PANEL[Panel board] <--> MCU
 ```
+
+Dashed lines are optional parts, fitted later.
 
 ## Power
 
@@ -46,22 +47,22 @@ flowchart LR
     RP --> SW[MOSFET power switch]
     SW --> DRV[DRV8833 and motors]
     SW --> BUCK1[5.1 V converter]
-    SW --> BUCK2[5.0 V converter]
+    SW -.-> BUCK2[5.0 V converter]
     BUCK1 --> PISW[Pi power switch]
-    PISW --> PI[Raspberry Pi 4B]
+    PISW -->|USB-C| PI[Raspberry Pi 4B]
     BUCK1 --> REG[3.3 V regulator]
     REG --> LOGIC[ESP32-S3 and sensors]
-    BUCK2 --> SERVO[2x SG90 servos]
+    BUCK2 -.-> SERVO[2x SG90 servos]
 ```
 
 | Block | Part | Notes |
 |---|---|---|
 | Fuse | 7.5 A slow-blow mini blade | Worst-case current is 5.3 A |
-| Reverse-polarity protection | DMP3004SSS | P-channel MOSFET |
-| Power switch | DMP3004SSS | Controlled by the switch on the panel board |
+| Reverse-polarity protection | FDS6681Z (UMW) | P-channel MOSFET |
+| Power switch | FDS6681Z (UMW) | Controlled by the switch on the panel board |
 | Pi and logic supply (+5V) | TPS56637 | 5.1 V, 3.5 A peak |
-| Servo supply (+5V_SERVO) | TPS56637 | 5.0 V, 1.3 A peak. Switched off with the motors |
-| Pi power switch | DMP3004SSS | ESP32 turns the Pi off after mapping. The ESP32 and sensors stay powered |
+| Servo supply (+5V_SERVO) | TPS56637 | 5.0 V, 1.3 A peak. Switched off with the motors. Optional |
+| Pi power switch | FDS6681Z (UMW) + BSS138 | ESP32 turns the Pi off after mapping. The ESP32 and sensors stay powered |
 | Logic supply (+3.3V) | TLV62569 | Runs from +5V |
 | Motors | DRV8833 | Run from the battery; PWM limits them to their 6 V rating |
 
@@ -73,8 +74,26 @@ The servos have their own converter so that their current spikes cannot crash th
 - **Motor driver:** DRV8833, driving two N20 motors with encoders
 - **IMU:** LSM6DSO32X over SPI
 - **Table-edge detection:** two MaxBotix MaxSonar-EZ sensors facing down, powered from 3.3 V
-- **Servos:** two SG90s on their own 5 V supply, with signals buffered to 5 V
-- **Raspberry Pi link:** USB-C through a CP2102N USB-to-UART bridge
+- **Servos (optional, fitted later):** two SG90s on their own 5 V supply, with signals buffered to 5 V
+- **Raspberry Pi power:** USB-C socket (power only) feeding the Pi's USB-C power port
+- **Raspberry Pi data:** 4-pin header wired to the Pi's GPIO header (UART5 and a halted signal)
+- **Programming and debug:** USB-C to the ESP32-S3's built-in USB, plus BOOT and RESET buttons
+
+### Raspberry Pi connections
+
+The Pi's fan uses header pins 4, 6 and 8, so the Pi is powered through its USB-C port and the data link uses UART5.
+
+| Connector | Pin | Signal | Pi |
+|---|---|---|---|
+| PI 5V OUT (USB-C) | VBUS | +5V_PI, switched by the ESP32 | USB-C power port |
+| J5 Pi Data | 1 | `PI_TX` (Pi transmits) | Pin 32, GPIO 12 |
+| J5 Pi Data | 2 | `PI_RX` (Pi receives) | Pin 33, GPIO 13 |
+| J5 Pi Data | 3 | GND | Pin 34 |
+| J5 Pi Data | 4 | `PI_HALTED` | Pin 37, GPIO 26 |
+
+> PI 5V OUT is live whenever the Pi switch is on. Do not plug a laptop into it.
+
+Pi settings in `/boot/firmware/config.txt`: `dtoverlay=uart5` and `dtoverlay=gpio-poweroff,gpiopin=26`.
 
 ### ESP32-S3 pin map
 
@@ -82,7 +101,7 @@ The servos have their own converter so that their current spikes cannot crash th
 |---|---|---|
 | Left motor | `LEFT_MTR_IN1`, `LEFT_MTR_IN2` | 14, 21 |
 | Right motor | `RIGHT_MTR_IN1`, `RIGHT_MTR_IN2` | 47, 48 |
-| Motor driver | `MOTOR_ENABLE`, `MOTOR_FAULT` | 1, 2 |
+| Motor driver | `ACTUATOR_ENABLE`, `MOTOR_FAULT` | 1, 2 |
 | Left encoder | A, B | 35, 36 |
 | Right encoder | A, B | 37, 38 |
 | IMU (SPI) | CS, MOSI, SCK, MISO | 10, 11, 12, 13 |
@@ -95,7 +114,7 @@ The servos have their own converter so that their current spikes cannot crash th
 | Battery LEDs | `BATT_DATA`, `BATT_CLK` | 41, 42 |
 | Servos | `SERVO1_PWM`, `SERVO2_PWM` | 16, 17 |
 | Debug USB | D-, D+ | 19, 20 |
-| USB to UART | TX, RX | 43, 44 |
+| Pi UART | TX to `PI_RX`, RX from `PI_TX` | 43, 44 |
 | Boot button | `ESP_IO0` | 0 |
 | Pi power | `PI_HALTED` (input), `PI_EN` (output) | 9, 15 |
 
@@ -130,8 +149,10 @@ Both boards use the same 9-pin order.
 - [x] Panel board: schematic drafted
 - [x] Power budget and part selection
 - [x] Main board: battery input, fuse and power switch
-- [ ] Main board: 5 V converters (Pi and servos)
-- [ ] Main board: Pi power switch
+- [x] Main board: 5 V converters (Pi and servos)
+- [ ] Main board: Pi power switch and USB-C power output
+- [ ] Main board: Pi data link (UART5 header, instead of the CP2102N)
+- [ ] Main board: 3.3 V converter
 - [ ] Main board: servo headers
 - [ ] Main board: debug USB port
 - [ ] MaxSonar table-edge test

@@ -155,12 +155,10 @@ Both boards use the same 9-pin order.
 - [x] Main board: Pi data link (UART5 header, instead of the CP2102N)
 - [x] Main board: 3.3 V converter
 - [ ] Main board: servo headers
+- [ ] Main board: Motors and motor driver
+- [ ] Main board: IMU
 - [x] Main board: debug USB port
-- [ ] Main board: review motors and motor driver
-- [ ] Main board: review IMU
-- [ ] MaxSonar table-edge test
-- [ ] Navigation drift test with encoders and IMU only
-- [ ] Footprints assigned
+- [ ] Assign footprints
 - [ ] Panel board layout
 - [ ] Main board layout
 - [ ] Manufactured and tested

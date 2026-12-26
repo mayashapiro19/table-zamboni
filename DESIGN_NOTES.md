@@ -15,12 +15,12 @@ Part: 2 x FDS6681Z (UMW, SO-8; pins 1-3 S, 4 G, 5-8 D)
 ### Reverse-polarity protection
 - Drain to BATT_FUSED, source to BATT_PROT
 - Gate to GND through 100k
-- Battery correct: gate is 6.6 to 8.4 V below source, so Q2 is on
-- Battery reversed: Q2 stays off and its body diode blocks current
+- Battery correct: gate is 6.6 to 8.4 V below source, so Q1 is on
+- Battery reversed: Q1 stays off and its body diode blocks current
 
 ### Power switch
 - Source to BATT_PROT, drain to VBAT
-- 100k gate to source: keeps Q3 off when the switch is open or unplugged
+- 100k gate to source: keeps Q2 off when the switch is open or unplugged
 - 10k gate to PWR_SW: lets the panel switch pull the gate low
 - 100 nF gate to source: slows turn-on to limit the current surge
 - Time constant: (100k || 10k) x 100 nF = 0.9 ms
@@ -52,7 +52,7 @@ First one blocks a reversed battery. Second one blocks power when switched off.
 - DMP3004SSS: unavailable
 - DMP3007LSS: not in stock
 - DMG3415U: gate limit is ±8 V, below the 8.4 V battery
-- AO4407A: 0.48 W at 5.3 A, about 29 °C rise, too close to the 30 °C limit
+- AO4407A: 0.47 W at 5.3 A, about 36 °C rise, above the 30 °C limit
 - CPH6350: 82 mohm at -4.5 V, different package
 - SI4485DY: 72 mohm at -4.5 V
 - SI7619DN: 34 mohm at -4.5 V, leadless PowerPAK package
@@ -97,7 +97,7 @@ Separate rails so servo current spikes cannot crash the Pi.
 | Peak output current | 3.5 A | 1.3 A |
 | Duty cycle needed (6.6 V in) | 81% | 80% |
 | R top / R bottom | 75k / 10k (1%) | 73.2k / 10k (1%) |
-| Estimated temperature rise | 28 °C | 2 °C |
+| Estimated temperature rise | 28 °C | 4 °C |
 
 ### Requirements
 - Input 6.6 to 8.4 V; output current with 25% margin: 4.36 A (Pi rail)
@@ -167,6 +167,51 @@ Separate rails so servo current spikes cannot crash the Pi.
 
 [Datasheet](https://www.ti.com/lit/ds/symlink/tps56637.pdf)
 
+## 3.3 V converter: TLV62569DBV
+Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly from the battery).
+
+| | Value | Limit | Result |
+|---|---|---|---|
+| Input voltage | 5.1 V | 2.5 to 5.5 V | Pass |
+| Peak output current with 25% margin | 0.68 A (0.54 A x 1.25) | 2 A | Pass |
+| Duty cycle needed | 68% | 100% | Pass |
+| Output ripple | 5.9 mV | 50 mV | Pass |
+| Input ripple | 29 mV | 50 mV | Pass |
+| Temperature rise at peak (0.54 A) | 20 °C | 30 °C | Pass |
+| Temperature rise at typical (0.13 A) | 5 °C | 30 °C | Pass |
+
+### Output voltage
+- R8 (top) 453k, R29 (bottom) 100k, both 1%: 0.6 x (1 + 453 / 100) = 3.32 V
+- 3.20 to 3.44 V across chip and resistor tolerance
+- 450k is the exact calculated value for 3.3 V but is not a standard value
+- C26 6.8 pF across R8: feedforward capacitor recommended in the datasheet
+- EN connects directly to +5V, so the converter is on whenever the 5 V rail is up
+- The datasheet's R3 (499k) is not needed: it is for the PG pin, which the DBV package does not have
+
+### Inductor: Bourns SRP4020T-2R2M (L2)
+- 2.2 µH, Isat 8.5 A, rated 5.8 A, DCR 37.9 mohm max, 4.45 x 4.06 x 2.0 mm, shielded
+- Ripple: 3.32 x (1 - 3.32 / 5.1) / (2.2 µH x 1.5 MHz) = 0.35 A
+- Normal peak: 0.54 + 0.35 / 2 = 0.72 A
+- Isat must be above the chip's 3 A current limit. This is a peak limit, so ripple is not
+  added (the TPS56637 limit is a valley limit, so ripple is added there)
+- Datasheet inductor (Coilcraft XAL4020-222ME) was not available
+- Rejected: SRP4020TA-2R2M (note the extra "A"), out of stock at DigiKey
+
+### Capacitors
+- Output (C24): Murata GRM21BR71A106MA73 (10 µF, 10 V, X7R, 0805)
+  - 7.28 µF at 3.3 V; with temperature (x0.85) and tolerance (x0.8): 4.95 µF
+- Input (C25): Murata GRM21BR71A475KE51 (4.7 µF, 10 V, X7R, 0805)
+  - 3.48 µF at 5.1 V; with temperature (x0.85) and tolerance (x0.9): 2.67 µF
+- Datasheet recommends 10 to 47 µF rated output and 4.7 µF rated input
+
+### Heat
+- Efficiency: 94.5%, read from the datasheet graph (5 V in, 3.3 V out)
+- Power lost = Vout x I x (1 / efficiency - 1) = 0.105 W peak, 0.025 W typical
+- Temperature rise = power lost x 188.2 °C/W
+- The graph is for 25 °C air, so losses will be slightly higher in 50 °C air
+
+[Datasheet](https://www.ti.com/lit/ds/symlink/tlv62569.pdf)
+
 ## ACTUATOR_ENABLE (GPIO 1)
 - Renamed from MOTOR_ENABLE
 - Wakes the DRV8833 and turns on the servo converter together
@@ -228,8 +273,14 @@ Separate rails so servo current spikes cannot crash the Pi.
 - 2N7002 rejected: VGS(th) max 3 V is above the 2.64 V minimum output high
 
 ## Pi power output
-- USB-C socket "PI 5V OUT", power only: VBUS = +5V_PI, 56k CC1 and CC2 to VBUS,
-  22 µF VBUS to GND, D+/D- not connected, GND and shield to GND
+- USB-C socket J7 "PI 5V OUT", power only: VBUS = +5V_PI, GND and shield to GND
+- R32 and R33: 10k 1% from CC1 and CC2 to +5V_PI, one resistor for each pin
+  because the plug can go in either way up
+- C14: 22 µF from VBUS to GND, close to the socket
+- Pull-ups because this port is the source. 10k advertises 3 A (22k is 1.5 A, 56k is default USB power)
+- CC voltage with the Pi's 5.1k to GND: 5.1 x 5.1 / (10 + 5.1) = 1.72 V, inside the 0.85-2.45 V range for 3 A
+- Cable, connectors and copper: 0.11 ohm total at most, to keep 4.75 V at the Pi at 3 A
+  ((5.076 - 4.75) / 3). Use a short, thick cable
 - Wide copper on +5V -> switch -> +5V_PI -> VBUS (3 A)
 - 3 A USB-C cable to the Pi's USB-C power port
 - The fan heatsink uses the header 5V and GND, so the Pi is powered through USB-C
@@ -253,7 +304,11 @@ Separate rails so servo current spikes cannot crash the Pi.
 - RC = 10k x 10 pF = 100 ns, well under 10% of the 8.7 µs bit time at 115200 baud
 
 ### Pull-up on PI_TX (ESP32 RX)
-- External 100k to +3.3V on the ESP32 side of R40, so RX idles high while the Pi is off
+- External 100k to +3.3V on the ESP32 side of R40, so RX is not left floating
+  when the Pi is unplugged
+- It does not hold RX high while the Pi is connected but unpowered: the Pi's protection diode
+  clamps the line, leaving RX at about 0.85 V (0.6 + 2.7 x 10 / 110). This is not a valid high or low,
+  so the firmware must turn off UART receive before PI_EN goes low and keep it off until the Pi is on
   (a low idle line looks like a serial start bit)
 - Low level when the Pi sends 0: 3.3 x 10k / 110k = 0.3 V (ESP32 reads low below about 0.8 V)
 - Back-power through it: 2.7 V / 110k = 25 µA
@@ -276,3 +331,13 @@ Separate rails so servo current spikes cannot crash the Pi.
   handles automatic download mode
 - BOOT (GPIO 0, 10k pull-up) and RESET (EN, 10k + 1 µF) buttons kept for manual recovery
 - USB ports on the board: 2 (Pi 5V out, ESP32 debug)
+
+### Debug USB port
+- USB-C socket for programming from a laptop
+- D+ to GPIO 20 and D- to GPIO 19. Both D+ pins are joined, and both D- pins are joined
+- 5.1k resistor from CC2 and CC1 to GND. Pull-downs because this port is the sink
+- TPD2E2U06DCK ESD protection on D+ and D-, close to the socket
+- VBUS is not connected. This stops the board pushing 5 V into the laptop, and stops the laptop
+  trying to power the whole +5V rail
+- The robot must be switched on from its battery while programming
+- SBU1 and SBU2 not connected

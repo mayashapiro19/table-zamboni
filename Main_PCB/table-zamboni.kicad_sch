@@ -7166,7 +7166,7 @@
 	)
 	(text "NOTE: Using Mode 1 application circuit."
 		(exclude_from_sim no)
-		(at 492.252 223.266 0)
+		(at 492.252 224.79 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12209,7 +12209,7 @@
 	)
 	(wire
 		(pts
-			(xy 400.05 71.12) (xy 410.21 71.12)
+			(xy 400.05 68.58) (xy 410.21 68.58)
 		)
 		(stroke
 			(width 0)
@@ -13378,7 +13378,7 @@
 		(uuid "0c8564b5-db6f-4ea4-a87b-f246405b02f1")
 	)
 	(label "IMU_INT1"
-		(at 400.05 71.12 0)
+		(at 400.05 68.58 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15616,112 +15616,6 @@
 			(project "table-zamboni"
 				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
 					(reference "#PWR0134")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Sensor_Motion:LSM6DS3")
-		(at 501.65 196.85 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "10cba455-95e9-4113-96d8-e22fd06408db")
-		(property "Reference" "U15"
-			(at 505.206 211.328 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LSM6DSO32X"
-			(at 505.206 213.868 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
-			(at 491.49 214.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf"
-			(at 504.19 213.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "I2C/SPI, iNEMO inertial module: always-on 3D accelerometer and 3D gyroscope"
-			(at 501.65 196.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "7"
-			(uuid "aa9e1dc5-1377-4da1-b436-87702d308118")
-		)
-		(pin "5"
-			(uuid "6749af5b-2af5-44ac-89c9-9d3bb0b8aba4")
-		)
-		(pin "14"
-			(uuid "629e5365-e90b-4ebf-90cb-2fc3f8b6a837")
-		)
-		(pin "2"
-			(uuid "cfcf10dd-eb1f-4006-aa8c-0144794e56f0")
-		)
-		(pin "12"
-			(uuid "4d26a4bc-6928-451d-af44-d024dc549b67")
-		)
-		(pin "10"
-			(uuid "467dfad7-92e0-4a55-af0b-d40c2d64fb70")
-		)
-		(pin "1"
-			(uuid "7aa6d15e-a43d-4208-9123-902dac642fd3")
-		)
-		(pin "6"
-			(uuid "20c7016d-f4ab-4e5a-90d4-2e65ffa43f3a")
-		)
-		(pin "13"
-			(uuid "d512f095-458f-49da-9650-fe9ff07a753b")
-		)
-		(pin "8"
-			(uuid "79c3a4b0-df79-409b-9ef5-173aef8d5084")
-		)
-		(pin "3"
-			(uuid "de276759-b6d2-4d57-823f-dd0e75a6a2dd")
-		)
-		(pin "11"
-			(uuid "bb5e9f64-f4c2-4367-be49-fa7c5d874d9e")
-		)
-		(pin "9"
-			(uuid "d07cfe61-ebde-4e99-913e-05e41e207eb1")
-		)
-		(pin "4"
-			(uuid "85e6ba8b-e245-41ff-a65f-357eb85959e9")
-		)
-		(instances
-			(project "table-zamboni"
-				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
-					(reference "U15")
 					(unit 1)
 				)
 			)
@@ -25039,6 +24933,113 @@
 			(project "table-zamboni"
 				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
 					(reference "R25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Sensor_Motion:LSM6DS3")
+		(at 501.65 196.85 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b44d58dc-235e-415a-ad2e-208066b7ae16")
+		(property "Reference" "U7"
+			(at 503.7933 212.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "LSM6DS3"
+			(at 503.7933 214.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
+			(at 491.49 214.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf"
+			(at 504.19 213.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "I2C/SPI, iNEMO inertial module: always-on 3D accelerometer and 3D gyroscope"
+			(at 501.65 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "14"
+			(uuid "a8527aba-dda1-4dbc-a34f-fa865ab2eb86")
+		)
+		(pin "6"
+			(uuid "db8bb287-5ba5-40e1-a20b-0de478f9359e")
+		)
+		(pin "1"
+			(uuid "81490f20-c5e0-4fcc-82fd-f40934ca5402")
+		)
+		(pin "2"
+			(uuid "46018293-f700-48b0-94d7-92f67d30fa62")
+		)
+		(pin "3"
+			(uuid "ba7d2cbd-5abd-4889-8a38-5eb3cc967c40")
+		)
+		(pin "13"
+			(uuid "9ae191db-a1f7-4b88-8473-d3ac2a4a991c")
+		)
+		(pin "5"
+			(uuid "a3ce67ca-a02b-4b3b-9524-ab8d9eb40df1")
+		)
+		(pin "12"
+			(uuid "1eec6a55-0303-4c67-bd56-3b0ea5ce7549")
+		)
+		(pin "8"
+			(uuid "39e98272-1130-4a91-8196-3e707eb498b9")
+		)
+		(pin "9"
+			(uuid "6c7419ea-bf27-441d-9344-6a231ba81595")
+		)
+		(pin "4"
+			(uuid "fe9c28c6-964a-425a-a86d-37e1e5a58187")
+		)
+		(pin "11"
+			(uuid "5d7046d8-a4bc-48e5-bf09-4fd4515570f3")
+		)
+		(pin "7"
+			(uuid "f368c7b6-5a01-4c7b-a064-fdf78191aff9")
+		)
+		(pin "10"
+			(uuid "fa580e45-8297-4e56-a703-50b58908a544")
+		)
+		(instances
+			(project ""
+				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
+					(reference "U7")
 					(unit 1)
 				)
 			)

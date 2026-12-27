@@ -28,7 +28,7 @@ flowchart LR
     MCU --> DRV[DRV8833 motor driver]
     DRV --> MOT[2x N20 motors]
     MOT -->|Encoders| MCU
-    IMU[LSM6DSO32X IMU] <-->|SPI| MCU
+    IMU[LSM6DSVTR IMU] <-->|SPI| MCU
     SONAR[2x MaxSonar, facing down] <--> MCU
     MCU -.-> SERVO[2x SG90 servos, optional]
     PANEL[Panel board] <--> MCU
@@ -73,7 +73,7 @@ The servos have their own converter so that their current spikes cannot crash th
 
 - **Microcontroller:** ESP32-S3-WROOM-1-N8
 - **Motor driver:** DRV8833, driving two N20 motors with encoders
-- **IMU:** LSM6DSO32X over SPI
+- **IMU:** LSM6DSVTR over SPI
 - **Table-edge detection:** two MaxBotix MaxSonar-EZ sensors facing down, powered from 3.3 V
 - **Servos (optional, fitted later):** two SG90s on their own 5 V supply, with signals buffered to 5 V
 - **Raspberry Pi power:** USB-C socket (power only) feeding the Pi's USB-C power port
@@ -106,14 +106,14 @@ Pi settings in `/boot/firmware/config.txt`: `dtoverlay=uart5` and `dtoverlay=gpi
 | Left encoder | A, B | 35, 36 |
 | Right encoder | A, B | 37, 38 |
 | IMU (SPI) | CS, MOSI, SCK, MISO | 10, 11, 12, 13 |
-| IMU interrupt | `IMU_INT1` | 18 |
+| IMU interrupt | `IMU_INT1` | 17 |
 | Left sonar | RX, PW | 6, 7 |
 | Right sonar | RX, PW | 4, 5 |
 | Battery voltage | `BATT_SENSE` | 8 |
 | Start button | `BUTTON_DATA` | 39 |
 | Status LED | `STATUS_DATA` | 40 |
 | Battery LEDs | `BATT_DATA`, `BATT_CLK` | 41, 42 |
-| Servos | `SERVO1_PWM`, `SERVO2_PWM` | 16, 17 |
+| Servos | `SERVO1_PWM`, `SERVO2_PWM` | 16, 18 |
 | Debug USB | D-, D+ | 19, 20 |
 | Pi UART | TX to `PI_RX`, RX from `PI_TX` | 43, 44 |
 | Boot button | `ESP_IO0` | 0 |
@@ -155,8 +155,8 @@ Both boards use the same 9-pin order.
 - [x] Main board: Pi data link (UART5 header, instead of the CP2102N)
 - [x] Main board: 3.3 V converter
 - [ ] Main board: servo headers
-- [ ] Main board: Motors and motor driver
-- [ ] Main board: IMU
+- [x] Main board: Motors and motor driver
+- [x] Main board: IMU
 - [x] Main board: debug USB port
 - [ ] Assign footprints
 - [ ] Panel board layout

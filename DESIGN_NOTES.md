@@ -15,15 +15,17 @@ Part: 2 x FDS6681Z (UMW, SO-8; pins 1-3 S, 4 G, 5-8 D)
 ### Reverse-polarity protection
 - Drain to BATT_FUSED, source to BATT_PROT
 - Gate to GND through 100k
-- Battery correct: gate is 6.6 to 8.4 V below source, so Q1 is on
-- Battery reversed: Q1 stays off and its body diode blocks current
+- Battery correct: gate is 6.6 to 8.4 V below source, so the MOSFET is on
+- Battery reversed: the MOSFET stays off and its body diode blocks current
 
 ### Power switch
 - Source to BATT_PROT, drain to VBAT
-- 100k gate to source: keeps Q2 off when the switch is open or unplugged
+- 100k gate to source: keeps the MOSFET off when the switch is open or unplugged
 - 10k gate to PWR_SW: lets the panel switch pull the gate low
-- 100 nF gate to source: slows turn-on to limit the current surge
-- Time constant: (100k || 10k) x 100 nF = 0.9 ms
+- C33: 1 µF gate to source, keeps the MOSFET off when the battery is first connected
+- C34: 100 nF gate to drain, slows the output rise to limit the current surge
+  (about 30 A without it, about 4 A with it; simple simulation, check with a scope)
+- Time constant: (100k || 10k) x 1.1 µF = 10 ms
 - Panel switch current: 8.4 V / 110k = 0.08 mA
 - 10k is fine here (the Pi switch needed 2.2k): the battery rail is higher,
   so VGS is still -6.0 V at an empty battery
@@ -130,9 +132,9 @@ Separate rails so servo current spikes cannot crash the Pi.
 - Output: 3 x Murata GRM31CZ71C226M (22 µF, 16 V, X7R, 1206)
   - 15.4 µF each at 5.1 V; with temperature (x0.85) and tolerance (x0.8): 10.5 µF
   - Total 31.4 µF effective, 55 µF highest; datasheet range 20-100 µF
-      - +5V rail total with the Pi switch on: 68.5 µF highest
+  - +5V rail total with the Pi switch on: 68.5 µF highest
     (C19-C21 55.4 µF + C25 3.8 µF + C14 9.2 µF), below the 100 µF limit
-    - Leaves about 31 µF for the Pi's own input capacitance, which is not included.
+  - Leaves about 31 µF for the Pi's own input capacitance, which is not included.
     To test: scope +5V and +5V_PI while the Pi switches on
   - Output ripple: about 10 mV
 - Input: 3 x Murata GRM31CR71E106KA (10 µF, 25 V, X7R, 1206), plus 0.1 µF beside VIN
@@ -224,10 +226,13 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - Enabling does not move anything: motors need PWM, servos need a signal
 - Works the same with no servos plugged in
 
-## Servos: 2 x SG90 (optional, fitted later)
-- Marked DNP (do not place) on the first build; the board works without them
-- Signals on GPIO 16 and 18, through a 74AHCT2G125 powered from +5V
-- 470 µF bulk capacitor at the headers
+## Servos: 2 x SG90 (firmware added last)
+- All servo parts are fitted on the first build. Servos stay unplugged until the firmware is ready;
+  the board works without them
+- Signals on GPIO 16 and 18, through a 74AHCT2G125 powered from +5V_SERVO
+- 100k from SERVO1_PWM and SERVO2_PWM to GND, on the buffer inputs. ACTUATOR_ENABLE also powers
+  the buffer, so without them its inputs would float until the servo firmware drives the pins
+- C30: 10 µF capacitor at the headers. A large bulk capacitor would exceed the converter's 100 µF limit
 - Current (estimate): 0.01 A holding, 0.2 A moving, 0.65 A stalled each
 - Plug servos in only with the robot switched off
 
@@ -245,7 +250,7 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - Turns the Pi off after mapping; ESP32 and sensors stay on +5V
 - FDS6681Z (same part as the battery MOSFETs): source +5V, drain +5V_PI
 - Gate: 100k gate to source (keeps the Pi off by default),
-  470 nF gate to source (soft start), 2.2k gate to BSS138 drain
+  C31 1 µF gate to source, C32 100 nF gate to drain (soft start), 2.2k gate to BSS138 drain
 - BSS138: source GND, gate PI_EN (GPIO 15) with 100k to GND
 - Shutdown: ESP32 asks over UART, waits for PI_HALTED, sets GPIO 43 to input,
   then turns off PI_EN
@@ -259,15 +264,21 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 | Heat at 3 A | 3² x 0.008 = 0.072 W | | |
 | Temperature rise | 0.072 x 85 = 6 °C | 30 °C | Pass |
 | Voltage drop at 3 A | 0.024 V | | Pi gets 5.08 V |
-| Soft start | (100k parallel 2.2k) x 470 nF = 1.0 ms | | |
-| Turn-off | 100k x 470 nF = 47 ms | | Fine: Pi already halted |
+| Soft start | (100k parallel 2.2k) x 1.1 µF = 2.4 ms | | |
+| Turn-off | 100k x 1.1 µF = 110 ms | | Fine: Pi already halted |
 
 ### Gate resistor choice
 - Gate voltage is set by the divider: VGS = rail x 100k / (100k + series)
 - 10k series rejected: only 4.32 V at a 4.75 V rail, below the 4.5 V RDS(on) spec
 - 4.7k passes by only 0.04 V; 2.2k chosen for margin (4.65 V)
-- Capacitor raised from 100 nF to 470 nF to keep about 1 ms soft start
+- C32 (gate to drain) sets how fast +5V_PI rises, so the surge does not pull down the +5V rail
 - The datasheet's few-ohm "gate resistance" is inside the MOSFET; ignored here
+
+### Force Pi On jumper (J12)
+- Connects the BSS138 drain to GND, so the Pi stays on whatever the ESP32 does
+- An ESP32 reset releases PI_EN, which would otherwise cut the Pi's power without a shutdown
+- Development: fit the jumper before switching the robot on
+- Normal runs: remove it (with the robot off) so the ESP32 can turn the Pi off after mapping
 
 ### Level shifter: BSS138
 - ESP32 output high is only guaranteed to 2.64 V (0.8 x 3.3 V)
@@ -344,10 +355,15 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - D+ to GPIO 20 and D- to GPIO 19. Both D+ pins are joined, and both D- pins are joined
 - 5.1k resistor from CC2 and CC1 to GND. Pull-downs because this port is the sink
 - TPD2E2U06DCK ESD protection on D+ and D-, close to the socket
+- R51 (D-) and R52 (D+): 22 ohm in series, close to the ESP32 (Espressif recommendation)
 - VBUS is not connected. This stops the board pushing 5 V into the laptop, and stops the laptop
   trying to power the whole +5V rail
 - The robot must be switched on from its battery while programming
 - SBU1 and SBU2 not connected
+
+## Status LED data (panel board)
+- 100k from STATUS_DATA_IN_CONN to GND, at the 74AHCT1G125 input, so the LED does not get
+  random data while the ESP32 boots or the cable is unplugged
 
 ## Table-edge sensors: 2 x Adafruit 4007 (RCWL-1601)
 - Ultrasonic, facing straight down, one ahead of each front wheel

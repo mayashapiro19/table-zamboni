@@ -20928,8 +20928,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 45.72 92.71 0)
-		(mirror y)
+		(at 45.72 95.25 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20938,7 +20937,7 @@
 		(fields_autoplaced yes)
 		(uuid "451ab297-de27-47c4-a90e-7f4384293118")
 		(property "Reference" "J11"
-			(at 43.18 92.7099 0)
+			(at 43.18 95.2501 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20947,7 +20946,7 @@
 			)
 		)
 		(property "Value" "XT30"
-			(at 43.18 95.2499 0)
+			(at 43.18 92.7101 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20956,7 +20955,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 45.72 92.71 0)
+			(at 45.72 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20965,7 +20964,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 45.72 92.71 0)
+			(at 45.72 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20974,7 +20973,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 45.72 92.71 0)
+			(at 45.72 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20983,7 +20982,7 @@
 			)
 		)
 		(property "LCSC Part" ""
-			(at 45.72 92.71 0)
+			(at 45.72 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)

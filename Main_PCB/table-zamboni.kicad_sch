@@ -25248,7 +25248,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "22uF"
+		(property "Value" "10uF"
 			(at 142.24 353.06 90)
 			(effects
 				(font

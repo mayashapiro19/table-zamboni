@@ -130,6 +130,10 @@ Separate rails so servo current spikes cannot crash the Pi.
 - Output: 3 x Murata GRM31CZ71C226M (22 µF, 16 V, X7R, 1206)
   - 15.4 µF each at 5.1 V; with temperature (x0.85) and tolerance (x0.8): 10.5 µF
   - Total 31.4 µF effective, 55 µF highest; datasheet range 20-100 µF
+      - +5V rail total with the Pi switch on: 68.5 µF highest
+    (C19-C21 55.4 µF + C25 3.8 µF + C14 9.2 µF), below the 100 µF limit
+    - Leaves about 31 µF for the Pi's own input capacitance, which is not included.
+    To test: scope +5V and +5V_PI while the Pi switches on
   - Output ripple: about 10 mV
 - Input: 3 x Murata GRM31CR71E106KA (10 µF, 25 V, X7R, 1206), plus 0.1 µF beside VIN
   - 5.6 µF each at 8.4 V; with temperature (x0.85) and tolerance (x0.9): 4.3 µF
@@ -276,7 +280,10 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - USB-C socket J7 "PI 5V OUT", power only: VBUS = +5V_PI, GND and shield to GND
 - R32 and R33: 10k 1% from CC1 and CC2 to +5V_PI, one resistor for each pin
   because the plug can go in either way up
-- C14: 22 µF from VBUS to GND, close to the socket
+- C14: Murata GRM31CR71E106KA (10 µF, 25 V, X7R, 1206) from VBUS to GND, close to the socket
+  - Same part as the converter input capacitors
+  - 8.37 µF at 5.1 V (SimSurfing); with temperature (x0.85) and tolerance (x0.9): 6.4 µF
+  - 10 µF instead of 22 µF leaves more of the +5V converter's 100 µF limit for the Pi's own capacitors
 - Pull-ups because this port is the source. 10k advertises 3 A (22k is 1.5 A, 56k is default USB power)
 - CC voltage with the Pi's 5.1k to GND: 5.1 x 5.1 / (10 + 5.1) = 1.72 V, inside the 0.85-2.45 V range for 3 A
 - Cable, connectors and copper: 0.11 ohm total at most, to keep 4.75 V at the Pi at 3 A

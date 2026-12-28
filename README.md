@@ -30,11 +30,9 @@ flowchart LR
     MOT -->|Encoders| MCU
     IMU[LSM6DSVTR IMU] <-->|SPI| MCU
     SONAR[2x ultrasonic sensors, facing down] <--> MCU
-    MCU -.-> SERVO[2x SG90 servos, optional]
+    MCU --> SERVO[2x SG90 servos]
     PANEL[Panel board] <--> MCU
 ```
-
-Dashed lines are optional parts, fitted later.
 
 ## Power
 
@@ -61,7 +59,7 @@ flowchart LR
 | Reverse-polarity protection | FDS6681Z (UMW) | P-channel MOSFET |
 | Power switch | FDS6681Z (UMW) | Controlled by the switch on the panel board |
 | Pi and logic supply (+5V) | TPS56637 | 5.1 V, 3.5 A peak |
-| Servo supply (+5V_SERVO) | TPS56637 | 5.0 V, 1.3 A peak. Switched off with the motors. Optional |
+| Servo supply (+5V_SERVO) | TPS56637 | 5.0 V, 1.3 A peak. Switched off with the motors. |
 | Pi power switch | FDS6681Z (UMW) + BSS138 | ESP32 turns the Pi off after mapping. The ESP32 and sensors stay powered |
 | Logic supply (+3.3V) | TLV62569 | 3.3 V, 0.54 A peak. Runs from +5V |
 | Motors | DRV8833 | Run from the battery; PWM limits them to their 6 V rating |
@@ -75,7 +73,7 @@ The servos have their own converter so that their current spikes cannot crash th
 - **Motor driver:** DRV8833, driving two N20 motors with encoders
 - **IMU:** LSM6DSVTR over SPI
 - **Table-edge detection:** two Adafruit 4007 (RCWL-1601) ultrasonic sensors facing down, powered from 3.3 V
-- **Servos (optional, fitted later):** two SG90s on their own 5 V supply, with signals buffered to 5 V
+- **Servos:** two SG90s on their own 5 V supply, with signals buffered to 5 V
 - **Raspberry Pi power:** USB-C socket (power only) feeding the Pi's USB-C power port
 - **Raspberry Pi data:** 4-pin header wired to the Pi's GPIO header (UART5 and a halted signal)
 - **Programming and debug:** USB-C (data only) to the ESP32-S3's built-in USB, plus BOOT and RESET buttons. The laptop does not power the board, so switch the robot on from its battery first

@@ -2636,6 +2636,16 @@
 	)
 	(wire
 		(pts
+			(xy 222.25 41.91) (xy 222.25 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "011b878a-5136-4902-a36b-cf98d19ae741")
+	)
+	(wire
+		(pts
 			(xy 36.83 106.68) (xy 36.83 104.14)
 		)
 		(stroke
@@ -2653,6 +2663,16 @@
 			(type default)
 		)
 		(uuid "073ad719-d29f-4daa-9817-36c2b40adfad")
+	)
+	(wire
+		(pts
+			(xy 222.25 30.48) (xy 257.81 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "079ed0fd-76cf-4e62-880c-169285cad468")
 	)
 	(wire
 		(pts
@@ -2736,7 +2756,7 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 27.94) (xy 257.81 27.94)
+			(xy 210.82 27.94) (xy 257.81 27.94)
 		)
 		(stroke
 			(width 0)
@@ -2863,6 +2883,16 @@
 			(type default)
 		)
 		(uuid "55500046-4b84-49ee-97d4-55a1d8b5f75d")
+	)
+	(wire
+		(pts
+			(xy 222.25 30.48) (xy 222.25 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ca9d872-055a-4dcc-b625-a52b6888c177")
 	)
 	(wire
 		(pts
@@ -3136,7 +3166,7 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 30.48) (xy 227.33 27.94)
+			(xy 210.82 30.48) (xy 210.82 27.94)
 		)
 		(stroke
 			(width 0)
@@ -3203,16 +3233,6 @@
 			(type default)
 		)
 		(uuid "c810c8bb-0ba1-43b6-8b0a-c9eb27addd74")
-	)
-	(wire
-		(pts
-			(xy 234.95 30.48) (xy 257.81 30.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ca662bb0-5478-4bc6-9e6c-e63e76ccccc5")
 	)
 	(wire
 		(pts
@@ -3455,7 +3475,7 @@
 		(uuid "565aec93-4dce-4ab7-95ea-f8968b277368")
 	)
 	(label "STATUS_DATA_IN_CONN"
-		(at 234.95 30.48 0)
+		(at 224.79 30.48 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3516,7 +3536,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 227.33 30.48 0)
+		(at 210.82 30.48 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3525,7 +3545,7 @@
 		(fields_autoplaced yes)
 		(uuid "00eae293-e7bd-4429-9630-27f911885799")
 		(property "Reference" "#PWR05"
-			(at 227.33 36.83 0)
+			(at 210.82 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3534,7 +3554,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 227.33 35.56 0)
+			(at 210.82 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3543,7 +3563,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 227.33 30.48 0)
+			(at 210.82 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3552,7 +3572,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 227.33 30.48 0)
+			(at 210.82 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3561,7 +3581,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 227.33 30.48 0)
+			(at 210.82 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6714,6 +6734,76 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 222.25 38.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e4f76099-3f4d-47da-80cd-560594ef7f14")
+		(property "Reference" "R8"
+			(at 224.79 36.8299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 224.79 39.3699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 220.472 38.1 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 222.25 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 222.25 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2a4bad9e-9539-4e92-920c-6a3c526fb156")
+		)
+		(pin "2"
+			(uuid "5c1b36ee-a465-4904-a20a-98e1cd20289e")
+		)
+		(instances
+			(project "peripherals"
+				(path "/84ceb596-ee47-41fa-b4c2-11959bb41c1e"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector_Generic:Conn_01x09")
 		(at 262.89 35.56 0)
 		(unit 1)
@@ -7216,6 +7306,73 @@
 			(project "peripherals"
 				(path "/84ceb596-ee47-41fa-b4c2-11959bb41c1e"
 					(reference "#PWR023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 222.25 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ffb75a6f-2abc-4891-b05f-2e49357822a8")
+		(property "Reference" "#PWR027"
+			(at 222.25 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 222.25 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 222.25 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 222.25 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 222.25 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fcaf2c2b-57ca-4d8a-b740-28dc812702a6")
+		)
+		(instances
+			(project "peripherals"
+				(path "/84ceb596-ee47-41fa-b4c2-11959bb41c1e"
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)

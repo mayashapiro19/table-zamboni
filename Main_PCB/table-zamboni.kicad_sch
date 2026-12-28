@@ -8689,6 +8689,16 @@
 	)
 	(wire
 		(pts
+			(xy 322.58 110.49) (xy 322.58 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08924350-3bd3-42c3-993a-45513048c1e8")
+	)
+	(wire
+		(pts
 			(xy 62.23 259.08) (xy 62.23 261.62)
 		)
 		(stroke
@@ -9456,6 +9466,16 @@
 			(type default)
 		)
 		(uuid "27667f23-dae0-45b1-9a50-6d09f135189a")
+	)
+	(wire
+		(pts
+			(xy 349.25 100.33) (xy 349.25 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27db1a4d-1d5e-46e9-bb7f-849939001056")
 	)
 	(wire
 		(pts
@@ -10929,6 +10949,16 @@
 	)
 	(wire
 		(pts
+			(xy 307.34 100.33) (xy 322.58 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6be440d8-0afd-4275-a471-e77e10d49384")
+	)
+	(wire
+		(pts
 			(xy 237.49 223.52) (xy 242.57 223.52)
 		)
 		(stroke
@@ -11996,6 +12026,16 @@
 			(type default)
 		)
 		(uuid "9192eb2c-9992-4e60-a07f-75f4db7ffbf3")
+	)
+	(wire
+		(pts
+			(xy 334.01 100.33) (xy 349.25 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91bf62e9-c4ef-44ca-bf62-64e118aa3247")
 	)
 	(wire
 		(pts
@@ -13519,6 +13559,16 @@
 	)
 	(wire
 		(pts
+			(xy 349.25 110.49) (xy 349.25 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7fc0247-39ed-46e1-a147-cd34346d9598")
+	)
+	(wire
+		(pts
 			(xy 163.83 256.54) (xy 163.83 260.35)
 		)
 		(stroke
@@ -14289,6 +14339,16 @@
 	)
 	(wire
 		(pts
+			(xy 322.58 100.33) (xy 322.58 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f800ba00-6bfd-410b-ba3b-6cfbe1810f68")
+	)
+	(wire
+		(pts
 			(xy 405.13 45.72) (xy 410.21 45.72)
 		)
 		(stroke
@@ -14577,6 +14637,16 @@
 		)
 		(uuid "0ab5aafe-913b-4ce8-887f-acc2c8b76d21")
 	)
+	(label "SERVO2_PWM"
+		(at 334.01 100.33 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0ac732f9-faf2-4928-ae30-2632e511e63c")
+	)
 	(label "RIGHT_MTR_IN1"
 		(at 457.2 97.79 180)
 		(effects
@@ -14656,6 +14726,16 @@
 			(justify left bottom)
 		)
 		(uuid "13d19d78-fdcb-4cc5-add2-1c49fd3b0c0a")
+	)
+	(label "SERVO1_PWM"
+		(at 307.34 100.33 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "15860b42-5e35-417e-b39d-bea918b42f4e")
 	)
 	(label "IMU_SPI_SCK"
 		(at 412.75 100.33 0)
@@ -16149,6 +16229,85 @@
 			(project "table-zamboni"
 				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
 					(reference "R43")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 322.58 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "06f354d6-89a2-4db4-b15d-24aef2d94c66")
+		(property "Reference" "R53"
+			(at 325.12 105.4099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 325.12 107.9499 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 320.802 106.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 322.58 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 322.58 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 322.58 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e6be3f75-228d-47cd-af3b-56cd6ae6bc3d")
+		)
+		(pin "2"
+			(uuid "e1e3796c-ac1f-47c2-8bdf-e4dacf1a0cbb")
+		)
+		(instances
+			(project "table-zamboni"
+				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
+					(reference "R53")
 					(unit 1)
 				)
 			)
@@ -21919,6 +22078,85 @@
 	)
 	(symbol
 		(lib_id "Device:R")
+		(at 349.25 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4aa8d7b0-df3f-4d9b-a061-76af5b35b086")
+		(property "Reference" "R54"
+			(at 351.79 105.4099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 351.79 107.9499 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 347.472 106.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 349.25 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 349.25 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" ""
+			(at 349.25 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2ff41976-ec2e-4092-96cd-cf282d0eda9b")
+		)
+		(pin "2"
+			(uuid "b1faf4c3-22bb-4558-9315-913a66fc6461")
+		)
+		(instances
+			(project "table-zamboni"
+				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
+					(reference "R54")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
 		(at 389.89 96.52 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -23763,6 +24001,73 @@
 			(project "table-zamboni"
 				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
 					(reference "R17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 349.25 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "661a9f9d-57d3-4e43-be11-1c0048e5412d")
+		(property "Reference" "#PWR098"
+			(at 349.25 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 349.25 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 349.25 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.25 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 349.25 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f830b430-66fe-41ef-a0e4-4cbfd24e7cda")
+		)
+		(instances
+			(project "table-zamboni"
+				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -33641,6 +33946,73 @@
 			(project "table-zamboni"
 				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
 					(reference "#PWR037")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 322.58 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f800dc68-b4fa-4a7a-bd01-2a7d2be46e2d")
+		(property "Reference" "#PWR094"
+			(at 322.58 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 322.58 116.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 322.58 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8c90c1ef-55aa-4b33-a840-38192beaa5e5")
+		)
+		(instances
+			(project "table-zamboni"
+				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
+					(reference "#PWR094")
 					(unit 1)
 				)
 			)

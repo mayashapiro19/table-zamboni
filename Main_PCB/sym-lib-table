@@ -8,4 +8,5 @@
   (lib (name "ao4407a")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/AO4407A.kicad_sym")(options "")(descr ""))
   (lib (name "TPS56637")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/TPS56637.kicad_sym")(options "")(descr ""))
   (lib (name "FDS6681Z")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/FDS6681Z.kicad_sym")(options "")(descr ""))
+  (lib (name "74AHCT2G125")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/74AHCT2G125.kicad_sym")(options "")(descr ""))
 )

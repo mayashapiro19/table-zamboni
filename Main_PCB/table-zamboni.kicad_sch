@@ -8070,12 +8070,6 @@
 		(uuid "52b0571e-20f6-4aeb-8d0c-92717f5f7d58")
 	)
 	(junction
-		(at 203.2 129.54)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "54583e50-f021-4776-ad81-976882f6d60b")
-	)
-	(junction
 		(at 163.83 203.2)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8885,7 +8879,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 128.27) (xy 203.2 129.54)
+			(xy 203.2 128.27) (xy 203.2 130.81)
 		)
 		(stroke
 			(width 0)
@@ -9752,16 +9746,6 @@
 			(type default)
 		)
 		(uuid "3a314556-413e-487a-b5bc-8fe03c516d56")
-	)
-	(wire
-		(pts
-			(xy 170.18 151.13) (xy 194.31 151.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3aaf23ad-8947-4d1c-9ff0-6d912737c689")
 	)
 	(wire
 		(pts
@@ -11555,6 +11539,16 @@
 	)
 	(wire
 		(pts
+			(xy 194.31 146.05) (xy 198.12 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8281cbb4-ab27-4d8a-92e8-a6dc718b469b")
+	)
+	(wire
+		(pts
 			(xy 278.13 220.98) (xy 290.83 220.98)
 		)
 		(stroke
@@ -12405,7 +12399,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 148.59) (xy 170.18 148.59)
+			(xy 198.12 143.51) (xy 173.99 143.51)
 		)
 		(stroke
 			(width 0)
@@ -12732,6 +12726,16 @@
 			(type default)
 		)
 		(uuid "b8e166ae-6bb0-41ef-8949-f9df63c52b82")
+	)
+	(wire
+		(pts
+			(xy 194.31 147.32) (xy 194.31 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9069788-4067-41b4-87af-c6ecfd295f1c")
 	)
 	(wire
 		(pts
@@ -13625,16 +13629,6 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 129.54) (xy 203.2 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "debbc147-a6fd-42c2-b5cd-9a0916cfc88c")
-	)
-	(wire
-		(pts
 			(xy 345.44 35.56) (xy 377.19 35.56)
 		)
 		(stroke
@@ -13842,16 +13836,6 @@
 			(type default)
 		)
 		(uuid "e8cc6b24-42e8-4072-85ab-ce57380891d5")
-	)
-	(wire
-		(pts
-			(xy 177.8 129.54) (xy 203.2 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8d6e57d-6f34-4213-89d7-2931ae87a8f7")
 	)
 	(wire
 		(pts
@@ -14674,7 +14658,7 @@
 		(uuid "29c3ddd0-ef62-437a-8901-4a0c0edabcac")
 	)
 	(label "FORCE_PI_ON_CONN_P1"
-		(at 170.18 148.59 0)
+		(at 173.99 143.51 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14992,16 +14976,6 @@
 			(justify right bottom)
 		)
 		(uuid "959e4d0d-045d-40f1-af2f-1e46761555e4")
-	)
-	(label "FORCE_PI_ON_CONN_P2"
-		(at 177.8 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9e07fc20-a247-4591-a375-f640310902da")
 	)
 	(label "SERVO1_SIG"
 		(at 278.13 199.39 0)
@@ -15412,16 +15386,6 @@
 			(justify left bottom)
 		)
 		(uuid "f524fc8c-57eb-43a2-bad6-9efba777eea2")
-	)
-	(label "FORCE_PI_ON_CONN_P2"
-		(at 170.18 151.13 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f6d67707-b207-4d57-bacf-b6a90760d245")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -25357,7 +25321,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 199.39 148.59 0)
+		(at 203.2 143.51 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -25366,7 +25330,7 @@
 		(fields_autoplaced yes)
 		(uuid "821e1da7-6318-42ff-b40b-b5f890151fc5")
 		(property "Reference" "J12"
-			(at 201.93 148.5899 0)
+			(at 205.74 143.5099 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25375,7 +25339,7 @@
 			)
 		)
 		(property "Value" "Force Pi On"
-			(at 201.93 151.1299 0)
+			(at 205.74 146.0499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25384,7 +25348,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 199.39 148.59 0)
+			(at 203.2 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25393,7 +25357,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 199.39 148.59 0)
+			(at 203.2 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25402,7 +25366,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 199.39 148.59 0)
+			(at 203.2 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -28913,6 +28877,73 @@
 			(project "table-zamboni"
 				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
 					(reference "#FLG05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 194.31 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c240d481-45ec-4710-86cd-d74233a8ff75")
+		(property "Reference" "#PWR093"
+			(at 194.31 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 194.31 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 194.31 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 194.31 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 194.31 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "668117d5-df45-4f14-a943-174f0cd8d95f")
+		)
+		(instances
+			(project "table-zamboni"
+				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
+					(reference "#PWR093")
 					(unit 1)
 				)
 			)

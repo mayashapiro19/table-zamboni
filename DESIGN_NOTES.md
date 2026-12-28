@@ -222,7 +222,7 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 
 ## Servos: 2 x SG90 (optional, fitted later)
 - Marked DNP (do not place) on the first build; the board works without them
-- Signals on GPIO 16 and 17, through a 74AHCT2G125 powered from +5V
+- Signals on GPIO 16 and 18, through a 74AHCT2G125 powered from +5V
 - 470 µF bulk capacitor at the headers
 - Current (estimate): 0.01 A holding, 0.2 A moving, 0.65 A stalled each
 - Plug servos in only with the robot switched off
@@ -341,3 +341,54 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
   trying to power the whole +5V rail
 - The robot must be switched on from its battery while programming
 - SBU1 and SBU2 not connected
+
+## Table-edge sensors: 2 x Adafruit 4007 (RCWL-1601)
+- Ultrasonic, facing straight down, one ahead of each front wheel
+- On the table: short echo. Past the edge: long echo or none, so the robot stops
+- Must work on dark and glossy tables. Sound is not affected by colour or gloss
+- Glass tables are not a requirement
+
+### Specifications
+- Supply: 3.0 to 5.5 V
+- Current: 2.2 mA each (datasheet does not say typical or peak)
+- Range: 2 to 450 cm. Adafruit recommends 10 to 250 cm for best results
+
+### Connections
+| Pin | Signal | Left (J2) | Right (J1) |
+|---|---|---|---|
+| 1 | VCC, filtered 3.3 V | R10, C5 | R9, C4 |
+| 2 | TRIG | GPIO 6 | GPIO 4 |
+| 3 | ECHO | GPIO 7 | GPIO 5 |
+| 4 | GND | GND | GND |
+
+- Powered from 3.3 V, not 5 V: ECHO follows VCC, and 5 V could damage the ESP32
+- 100 ohm in series with each signal, and ESD protection (U1, U3) at the connectors
+
+### Supply filter: 10 ohm + 100 µF each
+- Keeps supply noise out of the sensor. Cutoff: 1 / (2 x pi x 10 x 100 µF) = 160 Hz
+- Drop: 2.2 mA x 10 ohm = 0.02 V
+- Lowest sensor voltage: 3.20 - 0.02 = 3.18 V, above the 3.0 V minimum
+- 100 ohm (the MaxSonar value) rejected: 3.20 - 0.22 = 2.98 V, below the minimum
+
+### Firmware
+- Trigger: 10 µs pulse, left and right in turn to avoid cross-talk
+- Distance in cm = echo time in µs / 58
+- Missing or unusually short echo: treat as a fault and stop
+
+### To test later (breadboard, before layout)
+- Mounting height, and whether readings are reliable below 10 cm
+- Edge detection on the shiniest and darkest tables
+- Echo time that counts as a cliff
+- Time between triggers
+- Distance needed between the sensors and wheels to stop in time
+- Peak current
+
+### Rejected
+- MaxSonar-EZ: 6 inch minimum range, and needs at least 7 inches clear to calibrate
+- SparkFun 24049 (HC-SR04): 3.3 V minimum supply, but the rail can be 3.20 V
+- RCWL-1005: 25 cm minimum range
+- TDK ICU-10201: 10 cm minimum range
+- VL53L4CD (time-of-flight): dark or glossy tables may give invalid readings.
+  Backup choice if the ultrasonic sensors fail the tests
+
+[Product page](https://www.adafruit.com/product/4007)

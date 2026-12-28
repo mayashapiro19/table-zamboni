@@ -6,7 +6,7 @@ Custom electronics for a small tabletop robot. An ESP32-S3 handles the motors, s
 
 1. **Mapping:** the Pi uses the camera to find the edges of the table and sends the boundary to the ESP32.
 2. **Pi shutdown:** the ESP32 asks the Pi to shut down, waits for its halted signal, then switches off the Pi's power to save battery.
-3. **Cleaning:** the ESP32 drives back-and-forth lanes inside the boundary, like a zamboni, using the wheel encoders and IMU. The downward MaxSonars detect the real table edge at the end of each lane, which stops the robot safely and corrects position drift.
+3. **Cleaning:** the ESP32 drives back-and-forth lanes inside the boundary, like a zamboni, using the wheel encoders and IMU. The downward ultrasonic sensors detect the real table edge at the end of each lane, which stops the robot safely and corrects position drift.
 
 > **Status:** work in progress. The schematics are being redesigned on the `redesign` branch. Neither board has been laid out or manufactured yet.
 
@@ -29,7 +29,7 @@ flowchart LR
     DRV --> MOT[2x N20 motors]
     MOT -->|Encoders| MCU
     IMU[LSM6DSVTR IMU] <-->|SPI| MCU
-    SONAR[2x MaxSonar, facing down] <--> MCU
+    SONAR[2x ultrasonic sensors, facing down] <--> MCU
     MCU -.-> SERVO[2x SG90 servos, optional]
     PANEL[Panel board] <--> MCU
 ```
@@ -74,7 +74,7 @@ The servos have their own converter so that their current spikes cannot crash th
 - **Microcontroller:** ESP32-S3-WROOM-1-N8
 - **Motor driver:** DRV8833, driving two N20 motors with encoders
 - **IMU:** LSM6DSVTR over SPI
-- **Table-edge detection:** two MaxBotix MaxSonar-EZ sensors facing down, powered from 3.3 V
+- **Table-edge detection:** two Adafruit 4007 (RCWL-1601) ultrasonic sensors facing down, powered from 3.3 V
 - **Servos (optional, fitted later):** two SG90s on their own 5 V supply, with signals buffered to 5 V
 - **Raspberry Pi power:** USB-C socket (power only) feeding the Pi's USB-C power port
 - **Raspberry Pi data:** 4-pin header wired to the Pi's GPIO header (UART5 and a halted signal)
@@ -103,18 +103,18 @@ Pi settings in `/boot/firmware/config.txt`: `dtoverlay=uart5` and `dtoverlay=gpi
 | Left motor | `LEFT_MTR_IN1`, `LEFT_MTR_IN2` | 14, 21 |
 | Right motor | `RIGHT_MTR_IN1`, `RIGHT_MTR_IN2` | 47, 48 |
 | Motor driver | `ACTUATOR_ENABLE`, `MOTOR_FAULT` | 1, 2 |
-| Left encoder | A, B | 35, 36 |
-| Right encoder | A, B | 37, 38 |
+| Left encoder | `ENCODER_LEFT_A`, `ENCODER_LEFT_B` | 35, 36 |
+| Right encoder | `ENCODER_RIGHT_A`, `ENCODER_RIGHT_B` | 37, 38 |
 | IMU (SPI) | CS, MOSI, SCK, MISO | 10, 11, 12, 13 |
 | IMU interrupt | `IMU_INT1` | 17 |
-| Left sonar | RX, PW | 6, 7 |
-| Right sonar | RX, PW | 4, 5 |
+| Left sonar | `SONAR_L_TRIG`, `SONAR_L_ECHO` | 6, 7 |
+| Right sonar | `SONAR_R_TRIG`, `SONAR_R_ECHO` | 4, 5 |
 | Battery voltage | `BATT_SENSE` | 8 |
 | Start button | `BUTTON_DATA` | 39 |
 | Status LED | `STATUS_DATA` | 40 |
 | Battery LEDs | `BATT_DATA`, `BATT_CLK` | 41, 42 |
 | Servos | `SERVO1_PWM`, `SERVO2_PWM` | 16, 18 |
-| Debug USB | D-, D+ | 19, 20 |
+| Debug USB | `USB_DBG_D-`, `USB_DBG_D+` | 19, 20 |
 | Pi UART | TX to `PI_RX`, RX from `PI_TX` | 43, 44 |
 | Boot button | `ESP_IO0` | 0 |
 | Pi power | `PI_HALTED` (input), `PI_EN` (output) | 9, 15 |
@@ -154,10 +154,11 @@ Both boards use the same 9-pin order.
 - [x] Main board: Pi power switch and USB-C power output
 - [x] Main board: Pi data link (UART5 header, instead of the CP2102N)
 - [x] Main board: 3.3 V converter
-- [ ] Main board: servo headers
+- [x] Main board: servo headers
 - [x] Main board: Motors and motor driver
 - [x] Main board: IMU
 - [x] Main board: debug USB port
+- [x] Main board: Ultrasonic sensor to replace MaxSonar sensors for edge detection
 - [ ] Assign footprints
 - [ ] Panel board layout
 - [ ] Main board layout
@@ -165,4 +166,4 @@ Both boards use the same 9-pin order.
 
 ## Older versions
 
-Earlier designs are saved as Git tags, including `v1-old`, `v2-before-cleanup` and the `archive/` tags. The time-of-flight sensor board was replaced by the MaxSonar sensors and is available under `v2-before-cleanup`.
+Earlier designs are saved as Git tags, including `v1-old`, `v2-before-cleanup` and the `archive/` tags. The time-of-flight sensor board was replaced by ultrasonic sensors and is available under `v2-before-cleanup`.

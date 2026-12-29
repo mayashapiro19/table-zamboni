@@ -85,10 +85,10 @@ The Pi's fan uses header pins 4, 6 and 8, so the Pi is powered through its USB-C
 | Connector | Pin | Signal | Pi |
 |---|---|---|---|
 | PI 5V OUT (USB-C) | VBUS | +5V_PI, switched by the ESP32 | USB-C power port |
-| J5 Pi Data | 1 | `PI_TX` (Pi transmits) | Pin 32, GPIO 12 |
-| J5 Pi Data | 2 | `PI_RX` (Pi receives) | Pin 33, GPIO 13 |
-| J5 Pi Data | 3 | GND | Pin 34 |
-| J5 Pi Data | 4 | `PI_HALTED` | Pin 37, GPIO 26 |
+| J3 Pi Data | 1 | `PI_TX` (Pi transmits) | Pin 32, GPIO 12 |
+| J3 Pi Data | 2 | `PI_RX` (Pi receives) | Pin 33, GPIO 13 |
+| J3 Pi Data | 3 | GND | Pin 34 |
+| J3 Pi Data | 4 | `PI_HALTED` | Pin 37, GPIO 26 |
 
 > PI 5V OUT is live whenever the Pi switch is on. Do not plug a laptop into it.
 

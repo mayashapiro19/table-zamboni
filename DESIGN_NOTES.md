@@ -22,8 +22,8 @@ Part: 2 x FDS6681Z (UMW, SO-8; pins 1-3 S, 4 G, 5-8 D)
 - Source to BATT_PROT, drain to VBAT
 - 100k gate to source: keeps the MOSFET off when the switch is open or unplugged
 - 10k gate to PWR_SW: lets the panel switch pull the gate low
-- C33: 1 µF gate to source, keeps the MOSFET off when the battery is first connected
-- C34: 100 nF gate to drain, slows the output rise to limit the current surge
+- C1: 1 µF gate to source, keeps the MOSFET off when the battery is first connected
+- C3: 100 nF gate to drain, slows the output rise to limit the current surge
   (about 30 A without it, about 4 A with it; simple simulation, check with a scope)
 - Time constant: (100k || 10k) x 1.1 µF = 10 ms
 - Panel switch current: 8.4 V / 110k = 0.08 mA
@@ -75,7 +75,6 @@ First one blocks a reversed battery. Second one blocks power when switched off.
 - Ground return: wide pour at the XT30 negative pin, at least 15 vias (0.3 mm)
   to the inner ground layer
 
-
 ### Other parts in the path
 - XT30 connector: about 15 A continuous
 - Battery holder: rated 10 A or more
@@ -86,6 +85,8 @@ First one blocks a reversed battery. Second one blocks power when switched off.
 - Peak need is 5.3 A
 - Holder: 2-cell series, rated 10 A or more, fits protected cells
 - Cell protection does not replace the fuse, transistor or the 6.6 V cutoff
+<br>
+
 [Link to website](https://www.canadianoutdoorequipment.com/fenix-3400-mah-rechargeable-18650-li-ion-battery.html)
 
 
@@ -125,6 +126,7 @@ Separate rails so servo current spikes cannot crash the Pi.
 - Peak at current limit: 8.6 A valley + 1.21 A ripple = 9.8 A, below 10.7 A
 - Heat: about 0.12 W
 - Backup: CSBX0650-3R3M (Isat 15.3 A, same size)
+<br>
 
 [Link to datasheet](https://www.codaca.com/Private/Pdf/CSBA0650.pdf)
 
@@ -133,7 +135,7 @@ Separate rails so servo current spikes cannot crash the Pi.
   - 15.4 µF each at 5.1 V; with temperature (x0.85) and tolerance (x0.8): 10.5 µF
   - Total 31.4 µF effective, 55 µF highest; datasheet range 20-100 µF
   - +5V rail total with the Pi switch on: 68.5 µF highest
-    (C19-C21 55.4 µF + C25 3.8 µF + C14 9.2 µF), below the 100 µF limit
+    (C9-C11 55.4 µF + C12 3.8 µF + C30 9.2 µF), below the 100 µF limit
   - Leaves about 31 µF for the Pi's own input capacitance, which is not included.
     To test: scope +5V and +5V_PI while the Pi switches on
   - Output ripple: about 10 mV
@@ -170,8 +172,9 @@ Separate rails so servo current spikes cannot crash the Pi.
   areas with many vias, and measure its temperature under full load.
 - Duty cycle: 81% needed against about 85% available. Do not run the
   battery below 6.6 V.
+<br>
 
-[Datasheet](https://www.ti.com/lit/ds/symlink/tps56637.pdf)
+[Link to datasheet](https://www.ti.com/lit/ds/symlink/tps56637.pdf)
 
 ## 3.3 V converter: TLV62569DBV
 Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly from the battery).
@@ -187,10 +190,10 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 | Temperature rise at typical (0.13 A) | 5 °C | 30 °C | Pass |
 
 ### Output voltage
-- R8 (top) 453k, R29 (bottom) 100k, both 1%: 0.6 x (1 + 453 / 100) = 3.32 V
+- R12 (top) 453k, R13 (bottom) 100k, both 1%: 0.6 x (1 + 453 / 100) = 3.32 V
 - 3.20 to 3.44 V across chip and resistor tolerance
 - 450k is the exact calculated value for 3.3 V but is not a standard value
-- C26 6.8 pF across R8: feedforward capacitor recommended in the datasheet
+- C14 6.8 pF across R12: feedforward capacitor recommended in the datasheet
 - EN connects directly to +5V, so the converter is on whenever the 5 V rail is up
 - The datasheet's R3 (499k) is not needed: it is for the PG pin, which the DBV package does not have
 
@@ -204,9 +207,9 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - Rejected: SRP4020TA-2R2M (note the extra "A"), out of stock at DigiKey
 
 ### Capacitors
-- Output (C24): Murata GRM21BR71A106MA73 (10 µF, 10 V, X7R, 0805)
+- Output (C13): Murata GRM21BR71A106MA73 (10 µF, 10 V, X7R, 0805)
   - 7.28 µF at 3.3 V; with temperature (x0.85) and tolerance (x0.8): 4.95 µF
-- Input (C25): Murata GRM21BR71A475KE51 (4.7 µF, 10 V, X7R, 0805)
+- Input (C12): Murata GRM21BR71A475KE51 (4.7 µF, 10 V, X7R, 0805)
   - 3.48 µF at 5.1 V; with temperature (x0.85) and tolerance (x0.9): 2.67 µF
 - Datasheet recommends 10 to 47 µF rated output and 4.7 µF rated input
 
@@ -215,8 +218,9 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - Power lost = Vout x I x (1 / efficiency - 1) = 0.105 W peak, 0.025 W typical
 - Temperature rise = power lost x 188.2 °C/W
 - The graph is for 25 °C air, so losses will be slightly higher in 50 °C air
+<br>
 
-[Datasheet](https://www.ti.com/lit/ds/symlink/tlv62569.pdf)
+[Link to datasheet](https://www.ti.com/lit/ds/symlink/tlv62569.pdf)
 
 ## ACTUATOR_ENABLE (GPIO 1)
 - Renamed from MOTOR_ENABLE
@@ -232,7 +236,7 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - Signals on GPIO 16 and 18, through a 74AHCT2G125 powered from +5V_SERVO
 - 100k from SERVO1_PWM and SERVO2_PWM to GND, on the buffer inputs. ACTUATOR_ENABLE also powers
   the buffer, so without them its inputs would float until the servo firmware drives the pins
-- C30: 10 µF capacitor at the headers. A large bulk capacitor would exceed the converter's 100 µF limit
+- C36: 10 µF capacitor at the headers. A large bulk capacitor would exceed the converter's 100 µF limit
 - Current (estimate): 0.01 A holding, 0.2 A moving, 0.65 A stalled each
 - Plug servos in only with the robot switched off
 
@@ -250,7 +254,7 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - Turns the Pi off after mapping; ESP32 and sensors stay on +5V
 - FDS6681Z (same part as the battery MOSFETs): source +5V, drain +5V_PI
 - Gate: 100k gate to source (keeps the Pi off by default),
-  C31 1 µF gate to source, C32 100 nF gate to drain (soft start), 2.2k gate to BSS138 drain
+  C28 1 µF gate to source, C29 100 nF gate to drain (soft start), 2.2k gate to BSS138 drain
 - BSS138: source GND, gate PI_EN (GPIO 15) with 100k to GND
 - Shutdown: ESP32 asks over UART, waits for PI_HALTED, sets GPIO 43 to input,
   then turns off PI_EN
@@ -271,10 +275,10 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - Gate voltage is set by the divider: VGS = rail x 100k / (100k + series)
 - 10k series rejected: only 4.32 V at a 4.75 V rail, below the 4.5 V RDS(on) spec
 - 4.7k passes by only 0.04 V; 2.2k chosen for margin (4.65 V)
-- C32 (gate to drain) sets how fast +5V_PI rises, so the surge does not pull down the +5V rail
+- C29 (gate to drain) sets how fast +5V_PI rises, so the surge does not pull down the +5V rail
 - The datasheet's few-ohm "gate resistance" is inside the MOSFET; ignored here
 
-### Force Pi On jumper (J12)
+### Force Pi On jumper (J4)
 - Connects the BSS138 drain to GND, so the Pi stays on whatever the ESP32 does
 - An ESP32 reset releases PI_EN, which would otherwise cut the Pi's power without a shutdown
 - Development: fit the jumper before switching the robot on
@@ -288,10 +292,10 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - 2N7002 rejected: VGS(th) max 3 V is above the 2.64 V minimum output high
 
 ## Pi power output
-- USB-C socket J7 "PI 5V OUT", power only: VBUS = +5V_PI, GND and shield to GND
-- R32 and R33: 10k 1% from CC1 and CC2 to +5V_PI, one resistor for each pin
+- USB-C socket J5 "PI 5V OUT", power only: VBUS = +5V_PI, GND and shield to GND
+- R35 and R36: 10k 1% from CC1 and CC2 to +5V_PI, one resistor for each pin
   because the plug can go in either way up
-- C14: Murata GRM31CR71E106KA (10 µF, 25 V, X7R, 1206) from VBUS to GND, close to the socket
+- C30: Murata GRM31CR71E106KA (10 µF, 25 V, X7R, 1206) from VBUS to GND, close to the socket
   - Same part as the converter input capacitors
   - 8.37 µF at 5.1 V (SimSurfing); with temperature (x0.85) and tolerance (x0.9): 6.4 µF
   - 10 µF instead of 22 µF leaves more of the +5V converter's 100 µF limit for the Pi's own capacitors
@@ -307,13 +311,13 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 ## Pi data link
 - Moved from USB (CP2102N) to Pi UART5 on header pins 32 (GPIO 12 TX) and 33 (GPIO 13 RX).
   Pin 8 (GPIO 14, main UART TX) is used by the fan.
-- J5 "Pi Data" (1x4, 2.54 mm, jumper wires to the Pi):
-  1 Pi TX (Pi pin 32) -> R40 10k -> PI_TX -> U0RXD (ESP32 pin 36); R41 100k pull-up PI_TX to +3.3V
-  2 Pi RX (Pi pin 33) <- R42 10k <- PI_RX <- U0TXD (ESP32 pin 37)
+- J3 "Pi Data" (1x4, 2.54 mm, jumper wires to the Pi):
+  1 Pi TX (Pi pin 32) -> R27 10k -> PI_TX -> U0RXD (ESP32 pin 36); R31 100k pull-up PI_TX to +3.3V
+  2 Pi RX (Pi pin 33) <- R29 10k <- PI_RX <- U0TXD (ESP32 pin 37)
   3 GND (Pi pin 34)
   4 PI_HALTED_CONN (Pi pin 37, GPIO 26) -> 1k -> PI_HALTED -> IO9; 100k pull-down PI_HALTED to GND
 - Net names are from the Pi's point of view: PI_TX = Pi transmits (to the ESP32 RX)
-- Series resistors sit next to J5 in the layout
+- Series resistors sit next to J3 in the layout
 
 ### Series resistors: 10k
 - Purpose: limit current into the Pi's internal protection diodes when the Pi is off
@@ -322,7 +326,7 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - RC = 10k x 10 pF = 100 ns, well under 10% of the 8.7 µs bit time at 115200 baud
 
 ### Pull-up on PI_TX (ESP32 RX)
-- External 100k to +3.3V on the ESP32 side of R40, so RX is not left floating
+- External 100k to +3.3V on the ESP32 side of R27, so RX is not left floating
   when the Pi is unplugged
 - It does not hold RX high while the Pi is connected but unpowered: the Pi's protection diode
   clamps the line, leaving RX at about 0.85 V (0.6 + 2.7 x 10 / 110). This is not a valid high or low,
@@ -355,7 +359,7 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - D+ to GPIO 20 and D- to GPIO 19. Both D+ pins are joined, and both D- pins are joined
 - 5.1k resistor from CC2 and CC1 to GND. Pull-downs because this port is the sink
 - TPD2E2U06DCK ESD protection on D+ and D-, close to the socket
-- R51 (D-) and R52 (D+): 22 ohm in series, close to the ESP32 (Espressif recommendation)
+- R21 (D-) and R22 (D+): 22 ohm in series, close to the ESP32 (Espressif recommendation)
 - VBUS is not connected. This stops the board pushing 5 V into the laptop, and stops the laptop
   trying to power the whole +5V rail
 - The robot must be switched on from its battery while programming
@@ -377,15 +381,15 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - Range: 2 to 450 cm. Adafruit recommends 10 to 250 cm for best results
 
 ### Connections
-| Pin | Signal | Left (J2) | Right (J1) |
+| Pin | Signal | Left (J10) | Right (J11) |
 |---|---|---|---|
-| 1 | VCC, filtered 3.3 V | R10, C5 | R9, C4 |
+| 1 | VCC, filtered 3.3 V | R49, C37 | R50, C38 |
 | 2 | TRIG | GPIO 6 | GPIO 4 |
 | 3 | ECHO | GPIO 7 | GPIO 5 |
 | 4 | GND | GND | GND |
 
 - Powered from 3.3 V, not 5 V: ECHO follows VCC, and 5 V could damage the ESP32
-- 100 ohm in series with each signal, and ESD protection (U1, U3) at the connectors
+- 100 ohm in series with each signal, and ESD protection (U11 left, U12 right) at the connectors
 
 ### Supply filter: 10 ohm + 100 µF each
 - Keeps supply noise out of the sensor. Cutoff: 1 / (2 x pi x 10 x 100 µF) = 160 Hz

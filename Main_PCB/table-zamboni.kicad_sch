@@ -7792,6 +7792,19 @@
 		)
 		(uuid "a1b2b9f4-190c-492c-893f-c1924ec57401")
 	)
+	(text "ESP32"
+		(exclude_from_sim no)
+		(at 140.97 19.05 0)
+		(effects
+			(font
+				(size 1.905 1.905)
+				(thickness 0.2381)
+				(color 0 0 255 1)
+			)
+			(justify left)
+		)
+		(uuid "a6fc50be-5c20-4e33-bb45-dad40910cc1a")
+	)
 	(text "IMU"
 		(exclude_from_sim no)
 		(at 113.03 190.5 0)
@@ -18747,7 +18760,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Pi Data"
+		(property "Value" "Pi_Data"
 			(at 294.64 162.5599 0)
 			(effects
 				(font
@@ -24143,7 +24156,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Servo2 _Conn"
+		(property "Value" "Servo2_Conn"
 			(at 431.8 198.1201 0)
 			(effects
 				(font

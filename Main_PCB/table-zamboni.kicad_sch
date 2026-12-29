@@ -15609,7 +15609,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100kΩ"
+		(property "Value" "100k"
 			(at 233.68 222.2499 0)
 			(effects
 				(font
@@ -17088,7 +17088,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "145713ca-0a12-42dc-8805-bec78b76bb7d")
-		(property "Reference" "H101"
+		(property "Reference" "H1"
 			(at 143.51 304.7999 0)
 			(effects
 				(font
@@ -17136,7 +17136,7 @@
 		(instances
 			(project ""
 				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
-					(reference "H101")
+					(reference "H1")
 					(unit 1)
 				)
 			)
@@ -19434,7 +19434,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100kΩ"
+		(property "Value" "100k"
 			(at 78.74 69.8499 0)
 			(effects
 				(font
@@ -21237,7 +21237,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "220uF"
+		(property "Value" "470uF"
 			(at 389.89 35.9409 0)
 			(effects
 				(font
@@ -22231,7 +22231,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "55dbf53b-f9fb-4b0f-a9fd-f4dcadbd2db0")
-		(property "Reference" "H104"
+		(property "Reference" "H4"
 			(at 163.83 313.6899 0)
 			(effects
 				(font
@@ -22279,7 +22279,7 @@
 		(instances
 			(project "table-zamboni"
 				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
-					(reference "H104")
+					(reference "H4")
 					(unit 1)
 				)
 			)
@@ -25165,7 +25165,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Force Pi On"
+		(property "Value" "Force_Pi_On"
 			(at 210.82 243.8399 0)
 			(effects
 				(font
@@ -25797,7 +25797,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SMBJ9.0A"
+		(property "Value" "SMBJ10A"
 			(at 120.65 63.4999 90)
 			(effects
 				(font
@@ -28812,7 +28812,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b9171d6e-48b6-4449-86bb-673820ae9e15")
-		(property "Reference" "H102"
+		(property "Reference" "H3"
 			(at 163.83 304.7999 0)
 			(effects
 				(font
@@ -28860,7 +28860,7 @@
 		(instances
 			(project "table-zamboni"
 				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
-					(reference "H102")
+					(reference "H3")
 					(unit 1)
 				)
 			)
@@ -32770,7 +32770,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ea734f08-6cfc-44c3-aedb-ab35a3083e76")
-		(property "Reference" "H103"
+		(property "Reference" "H2"
 			(at 143.51 313.6899 0)
 			(effects
 				(font
@@ -32818,7 +32818,7 @@
 		(instances
 			(project "table-zamboni"
 				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
-					(reference "H103")
+					(reference "H2")
 					(unit 1)
 				)
 			)

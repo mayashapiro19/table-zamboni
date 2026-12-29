@@ -239,6 +239,9 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 ## Motors: run from VBAT with PWM
 - Maximum duty = 6 V / measured battery voltage (71% full, 91% empty)
 - Keeps the N20s at their 6 V rating and gives the same top speed at any charge
+<br>
+
+[Link to motors](https://ca.robotshop.com/products/e-s-motor-6v-1501-micro-metal-gearmotor-w-encoder-cable-100rpm?qd=v1.l_Jc5EuL7eKuBu26hKT-eA.ca-en.1798491743.60.fa7d8e359ef6e43f.FjEYQCtW6fQd5BLa3z3vuQsshRs_KNVFPa45d70grs4~a1.53.product.f78e45a9-5b06-4f3d-94b7-a712b5d69f3e.search.cI0y44PzXPMgYuyOfDNxvg)
 
 ## Battery sense divider: 100k / 47k, 100 nF
 - Needs: 8.4 V scaled below the 3.1 V ADC limit

@@ -80,15 +80,11 @@ First one blocks a reversed battery. Second one blocks power when switched off.
 - Battery holder: rated 10 A or more
 - Cells: must supply at least 5.3 A (check the discharge rating)
 
-## Battery: 2 x Fenix batteries in series
+## Battery: 2 x Fenix batteries in series (ARB-L18-3000P – 18650 Battery, Rechargeable)
 - 2S Li-ion: 8.4 V full, 7.4 V typical, 6.6 V cutoff
 - Peak need is 5.3 A
 - Holder: 2-cell series, rated 10 A or more, fits protected cells
 - Cell protection does not replace the fuse, transistor or the 6.6 V cutoff
-<br>
-
-[Link to website](https://www.canadianoutdoorequipment.com/fenix-3400-mah-rechargeable-18650-li-ion-battery.html)
-
 
 ## 5 V converters: 2 x TPS56637
 One for the Pi and logic (+5V), one for the servos (+5V_SERVO).

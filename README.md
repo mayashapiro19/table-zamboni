@@ -45,12 +45,12 @@ flowchart LR
     RP --> SW[MOSFET power switch]
     SW --> DRV[DRV8833 and motors]
     SW --> BUCK1[5.1 V converter]
-    SW -.-> BUCK2[5.0 V converter]
+    SW --> BUCK2[5.0 V converter]
     BUCK1 --> PISW[Pi power switch]
     PISW -->|USB-C| PI[Raspberry Pi 4B]
     BUCK1 --> REG[3.3 V regulator]
     REG --> LOGIC[ESP32-S3 and sensors]
-    BUCK2 -.-> SERVO[2x SG90 servos]
+    BUCK2 --> SERVO[2x SG90 servos]
 ```
 
 | Block | Part | Notes |

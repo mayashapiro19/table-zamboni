@@ -16743,7 +16743,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100pF"
 			(at 121.92 279.4 90)
 			(effects
 				(font
@@ -17288,7 +17288,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1136fd17-d60c-40c8-95f6-99d57a0ab471")
-		(property "Reference" "R59"
+		(property "Reference" "R18"
 			(at 148.59 281.9399 0)
 			(effects
 				(font
@@ -17351,7 +17351,7 @@
 		(instances
 			(project "table-zamboni"
 				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
-					(reference "R59")
+					(reference "R18")
 					(unit 1)
 				)
 			)
@@ -27795,7 +27795,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a40419ef-417b-41c6-b992-a020a2788a0c")
-		(property "Reference" "R58"
+		(property "Reference" "R17"
 			(at 148.59 271.7799 0)
 			(effects
 				(font
@@ -27858,7 +27858,7 @@
 		(instances
 			(project "table-zamboni"
 				(path "/6b8b7632-a6ae-4a95-9a82-5604ab03d2a7"
-					(reference "R58")
+					(reference "R17")
 					(unit 1)
 				)
 			)
@@ -32322,7 +32322,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100pF"
 			(at 118.11 165.1 90)
 			(effects
 				(font

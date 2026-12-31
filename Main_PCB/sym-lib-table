@@ -5,7 +5,6 @@
   (lib (name "ldl1117")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/ldl1117.kicad_sym")(options "")(descr ""))
   (lib (name "smbj9.0ca")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/smbj9.0ca.kicad_sym")(options "")(descr ""))
   (lib (name "unidirectional_tvs")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/unidirectional_tvs.kicad_sym")(options "")(descr ""))
-  (lib (name "ao4407a")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/AO4407A.kicad_sym")(options "")(descr ""))
   (lib (name "TPS56637")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/TPS56637.kicad_sym")(options "")(descr ""))
   (lib (name "FDS6681Z")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/FDS6681Z.kicad_sym")(options "")(descr ""))
   (lib (name "74AHCT2G125")(type "KiCad")(uri "${KIPRJMOD}/libraries/symbols/74AHCT2G125.kicad_sym")(options "")(descr ""))

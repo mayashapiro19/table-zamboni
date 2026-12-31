@@ -16575,7 +16575,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "0 Ohms Jumper Chip Resistor 0805 (2012 Metric) Moisture Resistant Thick Film"
 			(at 133.35 274.32 0)
 			(effects
 				(font
@@ -16586,6 +16586,24 @@
 		)
 		(property "LCSC Part" ""
 			(at 133.35 274.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805JR-070RL"
+			(at 133.35 274.32 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 133.35 274.32 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16935,7 +16953,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "150 pF ±5% 50V Ceramic Capacitor C0G, NP0 0603 (1608 Metric)"
 			(at 121.92 274.32 0)
 			(effects
 				(font
@@ -16945,6 +16963,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 121.92 274.32 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "C0603C151J5GACTU"
+			(at 121.92 274.32 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "KEMET"
 			(at 121.92 274.32 90)
 			(effects
 				(font
@@ -17392,7 +17428,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "75 kOhms ±0.1% 0.125W, 1/8W Chip Resistor 0805 (2012 Metric)"
 			(at 142.24 158.75 0)
 			(effects
 				(font
@@ -17649,7 +17685,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "8.87 kOhms ±1% 0.1W, 1/10W Chip Resistor 0603 (1608 Metric) Moisture Resistant Thick Film"
 			(at 63.5 158.75 0)
 			(effects
 				(font
@@ -17659,6 +17695,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 63.5 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-078K87L"
+			(at 63.5 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 63.5 158.75 0)
 			(effects
 				(font
@@ -18366,7 +18420,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "10 µF ±10% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 402.59 35.56 0)
 			(effects
 				(font
@@ -18376,6 +18430,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 402.59 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71E106KA12L"
+			(at 402.59 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 402.59 35.56 0)
 			(effects
 				(font
@@ -18444,7 +18516,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "10 µF ±10% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 24.13 149.86 0)
 			(effects
 				(font
@@ -18454,6 +18526,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 24.13 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71E106KA12L"
+			(at 24.13 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 24.13 149.86 0)
 			(effects
 				(font
@@ -19912,7 +20002,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "22 µF ±20% 16V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 165.1 160.02 0)
 			(effects
 				(font
@@ -19922,6 +20012,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 165.1 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CZ71C226ME15L"
+			(at 165.1 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 165.1 160.02 0)
 			(effects
 				(font
@@ -20227,7 +20335,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "0 Ohms Jumper Chip Resistor 0805 (2012 Metric) Moisture Resistant Thick Film"
 			(at 106.68 152.4 0)
 			(effects
 				(font
@@ -20237,6 +20345,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 106.68 152.4 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805JR-070RL"
+			(at 106.68 152.4 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 106.68 152.4 90)
 			(effects
 				(font
@@ -21760,7 +21886,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "FDS6681Z"
 			(at 226.06 217.17 0)
 			(effects
 				(font
@@ -23165,7 +23291,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "10 µF ±10% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 36.83 267.97 0)
 			(effects
 				(font
@@ -23175,6 +23301,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 36.83 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71E106KA12L"
+			(at 36.83 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 36.83 267.97 0)
 			(effects
 				(font
@@ -23584,7 +23728,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "10 µF ±20% 10V Ceramic Capacitor X7R 0805 (2012 Metric)"
 			(at 68.58 209.55 0)
 			(effects
 				(font
@@ -23594,6 +23738,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 68.58 209.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21BR71A106MA73K"
+			(at 68.58 209.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 68.58 209.55 0)
 			(effects
 				(font
@@ -23865,7 +24027,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "22 µF ±20% 16V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 177.8 160.02 0)
 			(effects
 				(font
@@ -23875,6 +24037,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 177.8 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CZ71C226ME15L"
+			(at 177.8 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 177.8 160.02 0)
 			(effects
 				(font
@@ -24889,7 +25069,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "10 µF ±10% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 416.56 147.32 0)
 			(effects
 				(font
@@ -24899,6 +25079,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 416.56 147.32 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71E106KA12L"
+			(at 416.56 147.32 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 416.56 147.32 90)
 			(effects
 				(font
@@ -25699,7 +25897,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "10 µF ±10% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 327.66 215.9 0)
 			(effects
 				(font
@@ -25709,6 +25907,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 327.66 215.9 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71E106KA12L"
+			(at 327.66 215.9 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 327.66 215.9 90)
 			(effects
 				(font
@@ -26943,7 +27159,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "10 µF ±10% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 49.53 149.86 0)
 			(effects
 				(font
@@ -26953,6 +27169,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 49.53 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71E106KA12L"
+			(at 49.53 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 49.53 149.86 0)
 			(effects
 				(font
@@ -27247,7 +27481,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "22 µF ±20% 16V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 181.61 274.32 0)
 			(effects
 				(font
@@ -27257,6 +27491,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 181.61 274.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CZ71C226ME15L"
+			(at 181.61 274.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 181.61 274.32 0)
 			(effects
 				(font
@@ -27326,7 +27578,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "10 µF ±10% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 36.83 149.86 0)
 			(effects
 				(font
@@ -27336,6 +27588,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 36.83 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71E106KA12L"
+			(at 36.83 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 36.83 149.86 0)
 			(effects
 				(font
@@ -27911,7 +28181,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "22 µF ±20% 16V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 170.18 274.32 0)
 			(effects
 				(font
@@ -27921,6 +28191,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 170.18 274.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CZ71C226ME15L"
+			(at 170.18 274.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 170.18 274.32 0)
 			(effects
 				(font
@@ -28646,7 +28934,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "FDS6681Z"
 			(at 69.85 60.96 0)
 			(effects
 				(font
@@ -29021,7 +29309,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "10 kOhms ±0.1% 0.125W, 1/8W Chip Resistor 0805 (2012 Metric)"
 			(at 142.24 168.91 0)
 			(effects
 				(font
@@ -29930,7 +30218,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "10 µF ±10% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 24.13 267.97 0)
 			(effects
 				(font
@@ -29940,6 +30228,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 24.13 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71E106KA12L"
+			(at 24.13 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 24.13 267.97 0)
 			(effects
 				(font
@@ -30160,7 +30466,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "FDS6681Z"
 			(at 66.04 60.96 0)
 			(effects
 				(font
@@ -30548,7 +30854,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "10 µF ±10% 25V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 49.53 267.97 0)
 			(effects
 				(font
@@ -30558,6 +30864,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 49.53 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71E106KA12L"
+			(at 49.53 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 49.53 267.97 0)
 			(effects
 				(font
@@ -31445,7 +31769,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "0 Ohms Jumper Chip Resistor 0805 (2012 Metric) Moisture Resistant Thick Film"
 			(at 110.49 266.7 0)
 			(effects
 				(font
@@ -31455,6 +31779,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 110.49 266.7 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805JR-070RL"
+			(at 110.49 266.7 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 110.49 266.7 90)
 			(effects
 				(font
@@ -31608,7 +31950,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "22 µF ±20% 16V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 152.4 160.02 0)
 			(effects
 				(font
@@ -31618,6 +31960,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 152.4 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CZ71C226ME15L"
+			(at 152.4 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 152.4 160.02 0)
 			(effects
 				(font
@@ -32618,7 +32978,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "22 µF ±20% 16V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 162.56 41.91 0)
 			(effects
 				(font
@@ -32628,6 +32988,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 162.56 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CZ71C226ME15L"
+			(at 162.56 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 162.56 41.91 0)
 			(effects
 				(font
@@ -32776,7 +33154,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "150 pF ±5% 50V Ceramic Capacitor C0G, NP0 0603 (1608 Metric)"
 			(at 118.11 160.02 0)
 			(effects
 				(font
@@ -32786,6 +33164,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 118.11 160.02 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "C0603C151J5GACTU"
+			(at 118.11 160.02 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "KEMET"
 			(at 118.11 160.02 90)
 			(effects
 				(font
@@ -33001,7 +33397,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "22 µF ±20% 16V Ceramic Capacitor X7R 1206 (3216 Metric)"
 			(at 158.75 274.32 0)
 			(effects
 				(font
@@ -33011,6 +33407,24 @@
 			)
 		)
 		(property "LCSC Part" ""
+			(at 158.75 274.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CZ71C226ME15L"
+			(at 158.75 274.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 158.75 274.32 0)
 			(effects
 				(font
@@ -34083,7 +34497,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "0 Ohms Jumper Chip Resistor 0805 (2012 Metric) Moisture Resistant Thick Film"
 			(at 129.54 160.02 0)
 			(effects
 				(font
@@ -34094,6 +34508,24 @@
 		)
 		(property "LCSC Part" ""
 			(at 129.54 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805JR-070RL"
+			(at 129.54 160.02 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 129.54 160.02 90)
 			(effects
 				(font
 					(size 1.27 1.27)

@@ -17,7 +17,7 @@ Custom electronics for a small tabletop robot. An ESP32-S3 handles the motors, s
 | Main | `Main_PCB/` | Microcontroller, motor driver, IMU, servos, Pi connections and power (4 layers) |
 | Panel | `Peripherals_PCB/` | Start button, power switch, status LED and battery LEDs (2 layers) |
 
-Both boards are designed in KiCad 9. The reasons behind each part choice, with calculations, are in [`DESIGN_NOTES.md`](DESIGN_NOTES.md). Current and power estimates are in `PowerBudgetting.xlsx`.
+Both boards are designed in KiCad 9. The reasons behind each part choice, with calculations, are in [`DESIGN_NOTES.md`](DESIGN_NOTES.md). Current and power estimates are in `PowerBudget.xlsx`.
 
 ## System diagram
 

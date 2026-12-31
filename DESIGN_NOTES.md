@@ -95,7 +95,7 @@ Separate rails so servo current spikes cannot crash the Pi.
 | Output | 5.1 V | 5.0 V |
 | Peak output current | 3.5 A | 1.3 A |
 | Duty cycle needed (6.6 V in) | 81% | 80% |
-| R top / R bottom | 75k / 10k (1%) | 73.2k / 10k (1%) |
+| R top / R bottom | 75k / 10k (0.1%) | 73.2k / 10k (1%) |
 | Lowest input that holds the output (full load) | 5.33 V | 5.15 V |
 | Estimated temperature rise, TI 4-layer board | 13 °C | 2 °C |
 | Estimated temperature rise, JEDEC board (no thermal vias) | 30 °C | 4 °C |
@@ -150,6 +150,10 @@ Separate rails so servo current spikes cannot crash the Pi.
 - Soft-start: 22 nF from SS to GND (C40 Pi, C42 servo): 22 nF x 0.6 V / 6 µA = 2.2 ms.
   Also lets the TPS56837HRPAR be fitted instead, which must have this capacitor
 - Feedforward: 150 pF + 0 ohm across R top (C39/R55 Pi, C41/R57 servo)
+  - C39, C41: KEMET C0603C151J5GACTU (150 pF, 50 V, C0G, ±5%, 0603)
+  - R55, R57: Yageo RC0805JR-070RL (0 ohm jumper, 0805)
+  - The datasheet gives only the value (100 to 200 pF, 150 pF typical). C0G chosen because
+    its value stays stable with voltage and temperature
 - Feedback: 75k (Pi) or 73.2k (servo) over 10k, 1%
 
 ### Pin choices

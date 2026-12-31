@@ -86,7 +86,7 @@ First one blocks a reversed battery. Second one blocks power when switched off.
 - Holder: 2-cell series, rated 10 A or more, fits protected cells
 - Cell protection does not replace the fuse, transistor or the 6.6 V cutoff
 
-## 5 V converters: 2 x TPS56637
+## 5 V converters: 2 x TPS56837 (TPS56837RPAR)
 One for the Pi and logic (+5V), one for the servos (+5V_SERVO).
 Separate rails so servo current spikes cannot crash the Pi.
 
@@ -96,30 +96,37 @@ Separate rails so servo current spikes cannot crash the Pi.
 | Peak output current | 3.5 A | 1.3 A |
 | Duty cycle needed (6.6 V in) | 81% | 80% |
 | R top / R bottom | 75k / 10k (1%) | 73.2k / 10k (1%) |
-| Estimated temperature rise | 28 °C | 4 °C |
+| Lowest input that holds the output (full load) | 5.33 V | 5.15 V |
+| Estimated temperature rise, TI 4-layer board | 13 °C | 2 °C |
+| Estimated temperature rise, JEDEC board (no thermal vias) | 30 °C | 4 °C |
 
 ### Requirements
 - Input 6.6 to 8.4 V; output current with 25% margin: 4.36 A (Pi rail)
 - Temperature rise under 30 °C (80 °C chip, 50 °C air)
 
-### Why TPS56637
-- Rated 6 A, 4.5 to 28 V input
-- Maximum duty cycle about 85%: 1 - (300 ns min off-time x 500 kHz)
+### Why TPS56837
+- Rated 8 A, 4.5 to 28 V input
+- Maximum duty cycle 98%: above about 62% duty it lowers its frequency to lengthen the on-time
+- Holds 5.1 V down to 5.33 V in at full load, so there is margin below the 6.6 V firmware cutoff
+- Same footprint and pinout as the TPS56637 it replaced
 
 ### Rejected
+- TPS56637 (used until December 2026): maximum duty about 84-89%, so it can need about 6.3 V in at full load.
+  Too little margin on a low battery, and larger +5V dips when the load jumps
+- TPS56837HA: no output discharge, so +5V_SERVO could stay charged after the servos are switched off
 - TPS564208: rated 4 A, below the 4.36 A needed
 - TPS565208: maximum duty cycle 80%, below the 81% needed at 6.6 V
 
 ### Calculations
 - Duty cycle = Vout / Vin / 0.95
-- Switch heat = I² x [D x 26 mohm + (1 - D) x 12 mohm]
+- Switch heat = I² x [D x 20.4 mohm + (1 - D) x 9.5 mohm]
 - Total heat = switch heat x 2 (rough allowance for switching losses and a warm chip)
-- Temperature rise = total heat x 49.1 °C/W
+- Temperature rise = total heat x 30 °C/W (TI 4-layer board) or 68.1 °C/W (JEDEC board)
 
 ### Inductor: Codaca CSBA0650-3R3M (both converters)
 - 3.3 µH, Isat 10.7 A, rated 9 A, DCR 9.8 mohm max, 7.0 x 6.9 x 4.7 mm
 - Ripple at 8.4 V in: 1.21 A (35% on the Pi rail); normal peak 4.07 A
-- Peak at current limit: 8.6 A valley + 1.21 A ripple = 9.8 A, below 10.7 A
+- Peak at current limit: 8.5 A valley + 1.21 A ripple = 9.7 A, below 10.7 A
 - Heat: about 0.12 W
 - Backup: CSBX0650-3R3M (Isat 15.3 A, same size)
 <br>
@@ -129,10 +136,10 @@ Separate rails so servo current spikes cannot crash the Pi.
 ### Capacitors (each converter)
 - Output: 3 x Murata GRM31CZ71C226M (22 µF, 16 V, X7R, 1206)
   - 15.4 µF each at 5.1 V; with temperature (x0.85) and tolerance (x0.8): 10.5 µF
-  - Total 31.4 µF effective, 55 µF highest; datasheet range 20-100 µF
+  - Total 31.4 µF effective, 55 µF highest; datasheet range 1 to 10 x 22 µF
   - +5V rail total with the Pi switch on: 68.5 µF highest
-    (C9-C11 55.4 µF + C12 3.8 µF + C30 9.2 µF), below the 100 µF limit
-  - Leaves about 31 µF for the Pi's own input capacitance, which is not included.
+    (C9-C11 55.4 µF + C12 3.8 µF + C30 9.2 µF), below the 220 µF limit
+  - Leaves about 150 µF for the Pi's own input capacitance, which is not included.
     To test: scope +5V and +5V_PI while the Pi switches on
   - Output ripple: about 10 mV
 - Input: 3 x Murata GRM31CR71E106KA (10 µF, 25 V, X7R, 1206), plus 0.1 µF beside VIN
@@ -140,21 +147,27 @@ Separate rails so servo current spikes cannot crash the Pi.
   - Total 12.9 µF effective; datasheet minimum 10 µF
   - Input ripple: 134 mV (Pi), 50 mV (servo); RMS current 1.73 A (Pi), shared by 3
 - Boot: 0.1 µF, X7R, 10 V or more, BOOT to SW
+- Soft-start: 22 nF from SS to GND (C40 Pi, C42 servo): 22 nF x 0.6 V / 6 µA = 2.2 ms.
+  Also lets the TPS56837HRPAR be fitted instead, which must have this capacitor
+- Feedforward: 150 pF + 0 ohm across R top (C39/R55 Pi, C41/R57 servo)
 - Feedback: 75k (Pi) or 73.2k (servo) over 10k, 1%
 
 ### Pin choices
 | Pin | Pi converter | Servo converter |
 |---|---|---|
-| EN | 39k from VBAT / 8.2k to GND (UVLO) | ACTUATOR_ENABLE (GPIO 1), 100k to GND |
-| MODE | 0 ohm to GND (Eco-mode) | 0 ohm to GND (Eco-mode) |
+| EN | 39k from VBAT / 8.87k to GND (UVLO) | ACTUATOR_ENABLE (GPIO 1), 100k to GND |
+| MODE | 10k 1% to GND (500 kHz, lower current limit) | 10k 1% to GND (500 kHz, lower current limit) |
+| SS | 22 nF to GND | 22 nF to GND |
 
 - Eco-mode: better efficiency at light load. The Pi is off most of the run,
-  and the servos are mostly idle. Remove the 0 ohm for FCCM if needed.
+  and the servos are mostly idle. This is fixed in the TPS56837 and is not set by the MODE pin.
+- MODE: do not use 30.1k. Its current limit reaches 11.1 A, which could saturate the inductor.
 
 ### Pi converter UVLO (EN divider)
-- 39k (VBAT to EN) / 8.2k (EN to GND), 1%
-- Starts at 6.75 V, stops at 6.25 V (typical); 5.8-7.2 V across chip tolerance
-- EN at 8.4 V: 1.49 V, below the 5.5 V limit
+- 39k (VBAT to EN) / 8.87k (EN to GND), 1%
+- Starts at 6.33 V, stops at 5.62 V (typical)
+- Across chip tolerance: starts as high as 6.76 V, stops as low as 5.24 V
+- EN at 8.4 V: 1.59 V, below the 5.5 V limit
 - Backup only: the firmware cutoff at 6.6 V is the main protection
 
 ### Details
@@ -163,14 +176,14 @@ Separate rails so servo current spikes cannot crash the Pi.
   so servos are off during boot and when motors are disabled
 
 ### Known risks
-- Pi converter: 28 °C rise against a 30 °C limit. Estimate is conservative
+- Pi converter: up to 30 °C rise against a 30 °C limit without good copper. Estimate is conservative
   (hottest air, full 3 A, heat doubled), but give the chip large copper
   areas with many vias, and measure its temperature under full load.
-- Duty cycle: 81% needed against about 85% available. Do not run the
-  battery below 6.6 V.
+- Battery sag: at full peak load the robot resets at a resting battery voltage of about 6.6 V,
+  assuming 0.16 ohm of battery and wiring resistance. Measure this on the first board.
 <br>
 
-[Link to datasheet](https://www.ti.com/lit/ds/symlink/tps56637.pdf)
+[Link to datasheet](https://www.ti.com/lit/ds/symlink/tps56837.pdf)
 
 ## 3.3 V converter: TLV62569DBV
 Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly from the battery).
@@ -198,7 +211,7 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - Ripple: 3.32 x (1 - 3.32 / 5.1) / (2.2 µH x 1.5 MHz) = 0.35 A
 - Normal peak: 0.54 + 0.35 / 2 = 0.72 A
 - Isat must be above the chip's 3 A current limit. This is a peak limit, so ripple is not
-  added (the TPS56637 limit is a valley limit, so ripple is added there)
+  added (the TPS56837 limit is a valley limit, so ripple is added there)
 - Datasheet inductor (Coilcraft XAL4020-222ME) was not available
 - Rejected: SRP4020TA-2R2M (note the extra "A"), out of stock at DigiKey
 
@@ -232,7 +245,7 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - Signals on GPIO 16 and 18, through a 74AHCT2G125 powered from +5V_SERVO
 - 100k from SERVO1_PWM and SERVO2_PWM to GND, on the buffer inputs. ACTUATOR_ENABLE also powers
   the buffer, so without them its inputs would float until the servo firmware drives the pins
-- C36: 10 µF capacitor at the headers. A large bulk capacitor would exceed the converter's 100 µF limit
+- C36: 10 µF capacitor at the headers. A large bulk capacitor could exceed the converter's 220 µF limit
 - Current (estimate): 0.01 A holding, 0.2 A moving, 0.65 A stalled each
 - Plug servos in only with the robot switched off
 
@@ -297,7 +310,7 @@ Powers the ESP32, sensors, encoders and LEDs from the +5V rail (not directly fro
 - C30: Murata GRM31CR71E106KA (10 µF, 25 V, X7R, 1206) from VBUS to GND, close to the socket
   - Same part as the converter input capacitors
   - 8.37 µF at 5.1 V (SimSurfing); with temperature (x0.85) and tolerance (x0.9): 6.4 µF
-  - 10 µF instead of 22 µF leaves more of the +5V converter's 100 µF limit for the Pi's own capacitors
+  - 10 µF instead of 22 µF leaves more of the +5V converter's 220 µF limit for the Pi's own capacitors
 - Pull-ups because this port is the source. 10k advertises 3 A (22k is 1.5 A, 56k is default USB power)
 - CC voltage with the Pi's 5.1k to GND: 5.1 x 5.1 / (10 + 5.1) = 1.72 V, inside the 0.85-2.45 V range for 3 A
 - Cable, connectors and copper: 0.11 ohm total at most, to keep 4.75 V at the Pi at 3 A

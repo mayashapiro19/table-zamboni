@@ -58,8 +58,8 @@ flowchart LR
 | Fuse | 7.5 A slow-blow mini blade | Worst-case current is 5.3 A |
 | Reverse-polarity protection | FDS6681Z (UMW) | P-channel MOSFET |
 | Power switch | FDS6681Z (UMW) | Controlled by the switch on the panel board |
-| Pi and logic supply (+5V) | TPS56637 | 5.1 V, 3.5 A peak |
-| Servo supply (+5V_SERVO) | TPS56637 | 5.0 V, 1.3 A peak. Switched off with the motors. |
+| Pi and logic supply (+5V) | TPS56837 | 5.1 V, 3.5 A peak |
+| Servo supply (+5V_SERVO) | TPS56837 | 5.0 V, 1.3 A peak. Switched off with the motors. |
 | Pi power switch | FDS6681Z (UMW) + BSS138 | ESP32 turns the Pi off after mapping. The ESP32 and sensors stay powered |
 | Logic supply (+3.3V) | TLV62569 | 3.3 V, 0.54 A peak. Runs from +5V |
 | Motors | DRV8833 | Run from the battery; PWM limits them to their 6 V rating |
